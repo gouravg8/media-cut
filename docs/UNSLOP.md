@@ -1,7 +1,7 @@
 # Unslop pass
 
 > Made with the [unslop](https://heydamir.design/unslop) skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
-> Status: **Approved and applied** (commits `e258d72`, `fd8a160` and the one after them).
+> Status: **Approved and applied** to v3 (commits `e258d72`, `fd8a160` and the one after them). v3 has since been replaced by v4 "warm and friendly" ([DESIGN.md](./DESIGN.md)); the copy, spacing, focus and tap-target rules here still apply.
 
 The app as it is today (v2, indigo) was screenshotted at 1440×900 and its code was checked against unslop's list of signs. The result is **heavy slop**: signs show up in colour, type, icons, copy and spacing. So the full nine-pass process applies. Instead of inventing a third look, the pass starts from the pending v3 "cutting mat" proposal ([DESIGN.md](./DESIGN.md)) and tightens it where v3 still breaks unslop's rules.
 

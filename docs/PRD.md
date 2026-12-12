@@ -1,4 +1,4 @@
-# PRD — Local Media Alter (working name)
+# PRD — MediaCut (first called Local Media Alter)
 
 > Status: **Approved v2** — 2026-12-12. v2 retargets the product at everyday (non-technical) users with a task-first, plain-language UI.
 > Mockups: [`docs/mockups/overview.png`](./mockups/overview.png)

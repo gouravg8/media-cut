@@ -1,8 +1,8 @@
-# Local Media Alter
+# MediaCut
 
 Edit your audio or video in seconds. **Your file never leaves your computer.**
 
-Keep only a part · Remove a part · Join files · Change file type. Everything runs in the browser
+Keep only a part, remove a part, join files or change the file type. Everything runs in the browser
 (ffmpeg compiled to WebAssembly), works offline once loaded, and needs no sign-up.
 
 ## Run it
@@ -37,7 +37,7 @@ The [unslop](https://github.com/heydamir/unslop) plugin is declared in `.claude/
 - [Product requirements](docs/PRD.md)
 - [Build plan](docs/BUILD_PLAN.md)
 - [UI mockups](docs/mockups/overview.png)
-- [Design v3 proposal](docs/DESIGN.md) and its [unslop audit](docs/UNSLOP.md)
+- [Design v4, warm and friendly](docs/DESIGN.md), and the [unslop audit](docs/UNSLOP.md) of the earlier v3 look
 
 ## Limits
 

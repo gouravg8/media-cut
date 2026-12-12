@@ -1,4 +1,4 @@
-# Build Plan — Local Media Alter v1
+# Build Plan — MediaCut v1 (first called Local Media Alter)
 
 > Implements [PRD.md](./PRD.md) v2. One git commit per step.
 
