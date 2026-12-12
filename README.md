@@ -22,6 +22,14 @@ bun run preview  # serve the production build locally
 
 `dist/` is plain static files, so it can be hosted anywhere (Netlify, Vercel, GitHub Pages, any web server).
 
+## Agent skills
+
+Design and UI skills for Claude Code are pinned in `skills-lock.json`. Restore them with:
+
+```bash
+npx skills install
+```
+
 ## Docs
 
 - [Product requirements](docs/PRD.md)

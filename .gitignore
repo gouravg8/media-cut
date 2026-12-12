@@ -8,3 +8,7 @@ dev-dist
 .env.*
 public/ffmpeg/
 tests/.tmp/
+
+# Agent skills (restore with: npx skills install)
+.claude/skills/
+.taste-skill/
