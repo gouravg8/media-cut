@@ -142,3 +142,13 @@
   .join-rise { animation: join-rise 420ms var(--ease-craft) both; }
   .join-tick { transform: translate(-50%, -50%); animation: join-tick 260ms var(--ease-craft) 380ms both; }
 }
+
+/* Small answers to a tap: a badge pops in, a part fades in, a new photo shows up. */
+@keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes photo-in { from { opacity: 0; transform: scale(0.96); } }
+@layer components {
+  .pop { animation: pop 260ms var(--ease-craft) both; }
+  .fade-in { animation: fade-in 200ms ease-out both; }
+  .photo-in { animation: photo-in 320ms var(--ease-craft) both; }
+}

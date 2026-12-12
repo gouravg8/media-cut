@@ -8,6 +8,7 @@ import { editOf, orderedPhotos, useStore } from '../../model/store';
 import { Button } from '../components/Button';
 import { SavePanel, SelectRow } from '../components/SaveCard';
 import { TaskHeader } from '../tasks/TaskHeader';
+import { useSpin } from '../motion';
 
 const FULL: Rect = { x: 0, y: 0, w: 1, h: 1 };
 const CORNERS: Corner[] = ['nw', 'ne', 'sw', 'se'];
@@ -21,6 +22,13 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
   const box = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState({ w: 800, h: 480 });
   const drag = useRef<{ corner: Corner | 'move'; start: Rect; x: number; y: number } | null>(null);
+  // While dragging, the box follows the pointer exactly; otherwise it glides (shape change, undo).
+  const [dragging, setDragging] = useState(false);
+  // While the photo turns, the crop box steps aside and comes back when it has landed.
+  const [turning, setTurning] = useState(false);
+  const turnTimer = useRef(0);
+  const spin = useSpin();
+  useEffect(() => () => clearTimeout(turnTimer.current), []);
 
   // Fit the photo into the space the stage has.
   useEffect(() => {
@@ -47,6 +55,7 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
     (e.currentTarget as Element).setPointerCapture(e.pointerId);
     s.checkpoint();
     drag.current = { corner, start: crop, x: e.clientX, y: e.clientY };
+    setDragging(true);
   };
   const onMove = (e: PointerEvent) => {
     const d = drag.current;
@@ -58,7 +67,10 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
       setCrop(dragCorner(d.start, d.corner, (e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height, r.w, r.h, s.aspect));
     }
   };
-  const onUp = () => (drag.current = null);
+  const onUp = () => {
+    drag.current = null;
+    setDragging(false);
+  };
 
   const onKey = (e: KeyboardEvent) => {
     const step = e.shiftKey ? 0.05 : 0.01;
@@ -76,10 +88,15 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
     // A fixed shape stays that shape (a wide crop stays wide); a free crop turns with the photo.
     const c = s.aspect !== 'free' ? centeredCrop(nr.w, nr.h, s.aspect) : edit.crop ? rotateCrop(edit.crop, delta === 90 ? 1 : 3) : null;
     s.setEdit(photo.id, { rotate: next, crop: c });
+    setTurning(true);
+    clearTimeout(turnTimer.current);
+    turnTimer.current = window.setTimeout(() => setTurning(false), 320);
   };
 
   const imgW = edit.rotate % 180 ? shown.h : shown.w;
   const imgH = edit.rotate % 180 ? shown.w : shown.h;
+  const deg = spin(photo.id, edit.rotate);
+  const glide = 'duration-300 ease-(--ease-craft)';
   const n = photos.length;
 
   return (
@@ -90,13 +107,13 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
         <div className="min-w-0">
           <div className="rounded-panel bg-[#2B211C] p-6 overflow-hidden">
             <div ref={stage} className="h-[52vh] min-h-64 max-h-[520px] grid place-items-center">
-              <div ref={box} className="relative touch-none select-none" style={{ width: shown.w, height: shown.h }} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+              <div key={photo.id} ref={box} className={`relative touch-none select-none photo-in transition-[width,height] ${glide}`} style={{ width: shown.w, height: shown.h }} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
                 <img
                   src={photo.preview}
                   alt=""
                   draggable={false}
-                  className="absolute left-1/2 top-1/2 max-w-none"
-                  style={{ width: imgW, height: imgH, transform: `translate(-50%, -50%) rotate(${edit.rotate}deg)` }}
+                  className={`absolute left-1/2 top-1/2 max-w-none transition-[transform,width,height] ${glide}`}
+                  style={{ width: imgW, height: imgH, transform: `translate(-50%, -50%) rotate(${deg}deg)` }}
                 />
                 <div
                   role="group"
@@ -104,7 +121,9 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
                   aria-label="Crop box. Drag to move, or use the arrow keys"
                   onKeyDown={onKey}
                   onPointerDown={(e) => onDown(e, 'move')}
-                  className="absolute border-[3px] border-dashed border-white cursor-move shadow-[0_0_0_9999px_rgb(43_33_28/0.62)]"
+                  className={`absolute border-[3px] border-dashed border-white cursor-move shadow-[0_0_0_9999px_rgb(43_33_28/0.62)] ${
+                    dragging ? '' : `transition-[left,top,width,height,opacity] ${glide}`
+                  } ${turning ? 'opacity-0' : ''}`}
                   style={{ left: `${crop.x * 100}%`, top: `${crop.y * 100}%`, width: `${crop.w * 100}%`, height: `${crop.h * 100}%` }}
                 >
                   {/* Rule of thirds, to help line things up */}
@@ -168,7 +187,7 @@ export function PhotoCrop({ onSave }: { onSave(): void }) {
                     aria-pressed={j === i}
                     className={`size-16 rounded-tile overflow-hidden cursor-pointer outline-offset-2 ${j === i ? 'outline-[3px] outline-ink' : 'opacity-80 hover:opacity-100'}`}
                   >
-                    <img src={p.thumb} alt="" className="w-full h-full object-cover" style={{ transform: `rotate(${editOf(s, p.id).rotate}deg)` }} />
+                    <img src={p.thumb} alt="" className="w-full h-full object-cover transition-transform duration-300 ease-(--ease-craft)" style={{ transform: `rotate(${spin(`thumb-${p.id}`, editOf(s, p.id).rotate)}deg)` }} />
                   </button>
                 ))}
               </div>
