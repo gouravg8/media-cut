@@ -145,9 +145,11 @@ function buildEncode(job: Job, pieces: Piece[]): Pick<Plan, 'commands' | 'files'
 
     if (wantVideo) {
       if (clip.info.hasVideo) {
+        // H.264/H.265 in 4:2:0 need an even width and height (a 1217x970 file can't be encoded as-is):
+        // joins scale to an even size; a single file loses at most one pixel row/column (no-op if already even).
         const fit = joining
           ? `,scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=${fps}`
-          : '';
+          : ',crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0';
         filters.push(`[${k}:v:0]setpts=PTS-STARTPTS${fit},format=yuv420p[v${k}]`);
       } else {
         filters.push(`color=c=black:s=${W}x${H}:r=${fps}:d=${ts(len)},format=yuv420p[v${k}]`);

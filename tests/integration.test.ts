@@ -58,6 +58,9 @@ describe.skipIf(!available)('integration with real ffmpeg', () => {
     // 30 s MP3 and 10 s WAV
     ffmpeg(['-f', 'lavfi', '-i', 'sine=f=440:d=30', '-c:a', 'libmp3lame', '-q:a', '4', f('song.mp3')]);
     ffmpeg(['-f', 'lavfi', '-i', 'sine=f=220:d=10', f('voice.wav')]);
+    // 4 s WebM with an odd size, like a screen recording (H.264 can't take 1217x970 as-is)
+    ffmpeg(['-f', 'lavfi', '-i', 'testsrc2=s=1217x970:r=25:d=4', '-f', 'lavfi', '-i', 'sine=f=500:d=4',
+      '-c:v', 'libvpx', '-deadline', 'realtime', '-b:v', '500k', '-c:a', 'libopus', '-shortest', f('odd.webm')]);
   });
 
   it('reads media info with ffprobe', () => {
@@ -116,6 +119,12 @@ describe.skipIf(!available)('integration with real ffmpeg', () => {
     expect(out.duration).toBeCloseTo(20, 0);
   });
 
+  it('Change file type: odd-sized WebM (1217x970) → MP4 trims to 1216x970', () => {
+    const { plan, out } = save([{ file: 'odd.webm', segments: [{ start: 0, end: 4 }] }], 'mp4');
+    expect(plan.mode).toBe('encode');
+    expect(out).toMatchObject({ videoCodec: 'h264', width: 1216, height: 970, hasAudio: true });
+    expect(out.duration).toBeCloseTo(4, 0);
+  });
   it('Change file type: MOV → MP4 is a lossless re-package', () => {
     const { plan, out } = save([{ file: 'other.mov', segments: [{ start: 0, end: 5 }] }], 'mp4');
     expect(plan.mode).toBe('copy');

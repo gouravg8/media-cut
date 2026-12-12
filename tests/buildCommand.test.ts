@@ -57,6 +57,13 @@ describe('buildPlan', () => {
     expect(fc).toContain('concat=n=2:v=1:a=1[vout][aout]');
     expect(plan.commands[0]).toEqual(expect.arrayContaining(['-c:v', 'libx264', '-c:a', 'aac']));
   });
+  it('odd-sized video is trimmed to an even size so H.264 can encode it (1217x970)', () => {
+    const odd = { ...h264, width: 1217, height: 970 };
+    const plan = buildPlan(job({ clips: [{ path: '/in0/a.webm', info: { ...odd, videoCodec: 'vp8' }, segments: [{ start: 0, end: 20 }] }] }));
+    expect(plan.mode).toBe('encode');
+    const fc = plan.commands[0][plan.commands[0].indexOf('-filter_complex') + 1];
+    expect(fc).toContain('crop=trunc(iw/2)*2:trunc(ih/2)*2:0:0');
+  });
   it('video → MP3 keeps only the sound', () => {
     const plan = buildPlan(job({ format: 'mp3', outputPath: 'o.mp3' }));
     expect(plan.mode).toBe('encode');
