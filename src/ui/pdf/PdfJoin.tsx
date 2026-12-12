@@ -9,9 +9,11 @@ import { SavePanel, SummaryRow } from '../components/SaveCard';
 import { ACCEPT, loadPdfs } from '../loadSource';
 import { TaskHeader } from '../tasks/TaskHeader';
 import { PageThumb } from './PageThumb';
+import { useFlip } from '../motion';
 
 export function PdfJoin({ onSave }: { onSave(): void }) {
   const s = useStore();
+  const list = useFlip<HTMLOListElement>();
   const pdfs = orderedPdfs(s);
   const input = useRef<HTMLInputElement>(null);
   const ok = pdfs.filter((d) => d.pages);
@@ -29,11 +31,11 @@ export function PdfJoin({ onSave }: { onSave(): void }) {
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 mt-4">
         <div className="min-w-0">
-          <ol className="flex flex-col gap-3">
+          <ol ref={list} className="flex flex-col gap-3">
             {pdfs.map((d, i) => (
               <li key={d.id} className="flex items-center gap-3">
                 <span className="w-5 shrink-0 text-right display text-lead text-muted">{i + 1}</span>
-                <Card className="flex-1 min-w-0 flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:p-4">
+                <Card data-flip={d.id} className="flex-1 min-w-0 flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:p-4">
                   <PageThumb src={d.thumbs[0]} className="w-12 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold truncate">{d.file.name}</div>

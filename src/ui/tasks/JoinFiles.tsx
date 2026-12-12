@@ -8,9 +8,11 @@ import { FileCard } from '../components/FileCard';
 import { SaveCard, SummaryRow } from '../components/SaveCard';
 import { ACCEPT, loadSource } from '../loadSource';
 import { TaskHeader } from './TaskHeader';
+import { useFlip } from '../motion';
 
 export function JoinFiles({ onSave }: { onSave(): void }) {
   const s = useStore();
+  const list = useFlip<HTMLOListElement>();
   const files = orderedSources(s);
   const input = useRef<HTMLInputElement>(null);
   const anyVideo = files.some((f) => f.info?.hasVideo);
@@ -40,11 +42,11 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 mt-4">
         <div className="min-w-0">
-          <ol className="flex flex-col gap-3">
+          <ol ref={list} className="flex flex-col gap-3">
             {files.map((f, i) => (
               <li key={f.id} className="relative flex items-start sm:items-center gap-3">
                 <span className="mt-4 sm:mt-0 w-5 shrink-0 text-right display text-lead text-muted">{i + 1}</span>
-                <Card className="flex-1 min-w-0">
+                <Card data-flip={f.id} className="flex-1 min-w-0">
                   <FileCard src={f}>
                     <IconButton label="Move up" disabled={i === 0} onClick={() => s.moveSource(f.id, -1)}><ArrowUp /></IconButton>
                     <IconButton label="Move down" disabled={i === files.length - 1} onClick={() => s.moveSource(f.id, 1)}><ArrowDown /></IconButton>

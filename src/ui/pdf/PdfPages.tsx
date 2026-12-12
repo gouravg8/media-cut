@@ -6,6 +6,7 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { SavePanel, SummaryRow } from '../components/SaveCard';
 import { TaskHeader } from '../tasks/TaskHeader';
+import { useFlip, useSpin } from '../motion';
 import { PageThumb } from './PageThumb';
 
 /** Remove pages, take out some pages, and reorder or rotate pages share this screen. */
@@ -21,6 +22,8 @@ export function PdfPages({ onSave }: { onSave(): void }) {
   const [typed, setTyped] = useState('');
   const [typedError, setTypedError] = useState<string | null>(null);
   const [dragKey, setDragKey] = useState<string | null>(null);
+  const list = useFlip<HTMLOListElement>();
+  const spin = useSpin();
 
   const copy = {
     'pdf-remove': { title: 'Remove pages', tip: 'Tap the pages you want to take out' },
@@ -57,7 +60,7 @@ export function PdfPages({ onSave }: { onSave(): void }) {
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 mt-4">
         <div className="min-w-0">
           <Card className="p-3 sm:p-5">
-            <ol className={`grid gap-x-3 gap-y-4 sm:gap-x-4 ${task === 'pdf-arrange' ? 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4' : 'grid-cols-3 sm:grid-cols-4 xl:grid-cols-6'}`}>
+            <ol ref={list} className={`grid gap-x-3 gap-y-4 sm:gap-x-4 ${task === 'pdf-arrange' ? 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4' : 'grid-cols-3 sm:grid-cols-4 xl:grid-cols-6'}`}>
               {s.pages.map((p, i) => {
                 const on = p.marked;
                 const tone = task === 'pdf-remove' ? 'remove' : 'keep';
@@ -65,6 +68,7 @@ export function PdfPages({ onSave }: { onSave(): void }) {
                   return (
                     <li
                       key={p.key}
+                      data-flip={p.key}
                       draggable
                       onDragStart={() => setDragKey(p.key)}
                       onDragOver={(e) => e.preventDefault()}
@@ -72,7 +76,7 @@ export function PdfPages({ onSave }: { onSave(): void }) {
                       onDragEnd={() => setDragKey(null)}
                       className={`flex flex-col items-center gap-1.5 cursor-grab active:cursor-grabbing ${dragKey === p.key ? 'opacity-40' : ''}`}
                     >
-                      <PageThumb src={thumbOf(p)} rotate={p.rotate} className="w-full max-w-36 mx-auto" />
+                      <PageThumb src={thumbOf(p)} rotate={spin(p.key, p.rotate)} className="w-full max-w-36 mx-auto" />
                       <span className="text-meta font-semibold text-muted">Page {nameOf(p)}</span>
                       <span className="flex gap-1">
                         <SmallButton label="Move earlier" disabled={i === 0} onClick={() => s.movePage(p.key, -1)}><ArrowLeft /></SmallButton>
@@ -92,10 +96,10 @@ export function PdfPages({ onSave }: { onSave(): void }) {
                     >
                       <span className={`relative w-full rounded-lg transition-shadow ${on ? (tone === 'remove' ? 'ring-[3px] ring-remove' : 'ring-[3px] ring-keep') : 'group-hover:ring-2 group-hover:ring-line-strong'}`}>
                         <PageThumb src={thumbOf(p)} className="w-full" />
-                        {on && tone === 'remove' && <span className="absolute inset-0 rounded-lg hatch opacity-80" />}
+                        {on && tone === 'remove' && <span className="absolute inset-0 rounded-lg hatch opacity-80 fade-in" />}
                         <span
                           className={`absolute top-1.5 right-1.5 size-8 rounded-full grid place-items-center ${
-                            on ? (tone === 'remove' ? 'bg-remove-tag text-white' : 'bg-keep-tag text-white') : 'bg-white text-[#75625A] shadow-[0_0_0_1px_rgb(43_33_28/0.12)] opacity-0 group-hover:opacity-100'
+                            on ? (tone === 'remove' ? 'bg-remove-tag text-white pop' : 'bg-keep-tag text-white pop') : 'bg-white text-[#75625A] shadow-[0_0_0_1px_rgb(43_33_28/0.12)] opacity-0 group-hover:opacity-100'
                           }`}
                         >
                           {tone === 'remove' ? <X className="size-4" strokeWidth={2.5} /> : <Check className="size-4" strokeWidth={2.75} />}

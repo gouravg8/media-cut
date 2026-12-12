@@ -14,6 +14,7 @@ import { ACCEPT, loadPhotos } from '../loadSource';
 import { renderOptionsFor } from '../saveDocs';
 import { TaskHeader } from '../tasks/TaskHeader';
 import { useEstimates } from './useEstimates';
+import { useFlip } from '../motion';
 
 type ListTask = Exclude<PhotoTask, 'photo-crop'>;
 
@@ -30,6 +31,7 @@ const formatOptions = (list: PhotoFormat[]) => list.map((f) => ({ value: f, labe
 /** Make smaller, change size, change type, remove hidden details and photos-into-a-PDF share this screen. */
 export function PhotoList({ onSave }: { onSave(): void }) {
   const s = useStore();
+  const list = useFlip<HTMLOListElement>();
   const task = s.task as ListTask;
   const photos = orderedPhotos(s).filter((p) => p.width);
   const n = photos.length;
@@ -109,9 +111,9 @@ export function PhotoList({ onSave }: { onSave(): void }) {
           )}
 
           <Card className="mt-6 px-4 sm:px-5 py-1">
-            <ol>
+            <ol ref={list}>
               {photos.map((p, i) => (
-                <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 border-b border-line last:border-b-0">
+                <li key={p.id} data-flip={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 border-b border-line last:border-b-0">
                   {task === 'photo-pdf' && <span className="w-5 text-right display text-lead text-muted">{i + 1}</span>}
                   <img src={p.thumb} alt="" className="w-[76px] h-14 rounded-tile object-cover bg-raised shrink-0" />
                   <div className="min-w-0 flex-1">

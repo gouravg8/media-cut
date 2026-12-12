@@ -9,7 +9,7 @@ export function PageThumb({ src, rotate = 0, className = '' }: { src?: string; r
           src={src}
           alt=""
           draggable={false}
-          className="absolute inset-0 m-auto max-w-full max-h-full rounded-md shadow-[0_0_0_1px_var(--color-line)] bg-white transition-transform"
+          className="absolute inset-0 m-auto max-w-full max-h-full rounded-md shadow-[0_0_0_1px_var(--color-line)] bg-white transition-[transform,max-width,max-height] duration-300 ease-(--ease-craft)"
           style={{ transform: rotate ? `rotate(${rotate}deg)` : undefined, maxWidth: rotate % 180 ? '75%' : undefined, maxHeight: rotate % 180 ? '75%' : undefined }}
         />
       ) : (
