@@ -2,6 +2,10 @@ import { buildPlan, type Clip } from '../engine/buildCommand';
 import { run, terminate, warmUp } from '../engine/ffmpegClient';
 import { FORMATS, outputFileName } from '../engine/formats';
 import { keptSegments, useStore, type Source } from '../model/store';
+import { downloadResult } from './download';
+import { cancelDocSave, docSaveDetails, startDocSave } from './saveDocs';
+
+export { downloadResult };
 
 let cancelled = false;
 let lastLog: string[] = [];
@@ -30,18 +34,8 @@ function nameFor(): string {
   return outputFileName(name, s.format, 'edited');
 }
 
-export function downloadResult() {
-  const r = useStore.getState().result;
-  if (!r) return;
-  const a = document.createElement('a');
-  a.href = r.url;
-  a.download = r.name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
 export async function startSave() {
+  if (useStore.getState().kind !== 'media') return startDocSave();
   const store = useStore.getState();
   const clips = clipsToSave();
   const { format, smaller } = store;
@@ -93,10 +87,11 @@ export async function startSave() {
 }
 
 export function cancelSave() {
+  if (useStore.getState().kind !== 'media') return cancelDocSave();
   cancelled = true;
   terminate(); // stops the work immediately
   warmUp(); // get a fresh engine ready for the next try
   useStore.getState().goTo('edit');
 }
 
-export const saveDetails = () => lastLog.slice(-12).join('\n');
+export const saveDetails = () => (useStore.getState().kind === 'media' ? lastLog.slice(-12).join('\n') : docSaveDetails());

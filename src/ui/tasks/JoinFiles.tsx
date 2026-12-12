@@ -6,8 +6,7 @@ import { Button, IconButton } from '../components/Button';
 import { Card } from '../components/Card';
 import { FileCard } from '../components/FileCard';
 import { SaveCard, SummaryRow } from '../components/SaveCard';
-import { loadSource } from '../loadSource';
-import { ACCEPT } from '../steps/PickFile';
+import { ACCEPT, loadSource } from '../loadSource';
 import { TaskHeader } from './TaskHeader';
 
 export function JoinFiles({ onSave }: { onSave(): void }) {
@@ -65,7 +64,7 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
             <Button onClick={s.undo} disabled={s.history.length === 0}>
               <Undo2 /> Undo
             </Button>
-            <input ref={input} type="file" accept={ACCEPT} multiple hidden onChange={(e) => add(e.target.files)} />
+            <input ref={input} type="file" accept={ACCEPT.media} multiple hidden onChange={(e) => add(e.target.files)} />
           </div>
 
           {anyVideo && files.some((f) => f.info && !f.info.hasVideo) && (
