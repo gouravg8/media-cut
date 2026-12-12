@@ -1,7 +1,7 @@
 # Unslop pass
 
 > Made with the [unslop](https://heydamir.design/unslop) skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
-> Status: **Audit and direction, awaiting approval.** No UI code has changed yet.
+> Status: **Approved and applied** (commits `e258d72`, `fd8a160` and the one after them).
 
 The app as it is today (v2, indigo) was screenshotted at 1440×900 and its code was checked against unslop's list of signs. The result is **heavy slop**: signs show up in colour, type, icons, copy and spacing. So the full nine-pass process applies. Instead of inventing a third look, the pass starts from the pending v3 "cutting mat" proposal ([DESIGN.md](./DESIGN.md)) and tightens it where v3 still breaks unslop's rules.
 
@@ -80,8 +80,10 @@ v3 already fixes most of the list above: it drops indigo, the icon tiles, the up
 - **Depth:** no shadows on panels. Hairlines on the light page. One soft neutral shadow, `0 8px 24px rgba(0,0,0,.06)`, used only for the phone Save bar.
 - **Motion:** one curve, `cubic-bezier(0.22, 1, 0.36, 1)`; 150ms for hover and press, 400ms for the one splice moment on Done, and none with reduced motion. The Saving screen shows the progress bar only, with no spinner.
 
-## 5. What happens after approval
-Following unslop's order (spacing, colour, icons, copy, type, layout, details, visuals, motion), it replaces the three v3 build commits:
-1. Tokens, the font and the shadcn/ui base components (spacing, colour, type and details passes).
-2. Restyle every screen: the strip diagrams, the mat moments, tape seams and copy fixes (icons, copy, layout and visuals passes).
-3. The splice moment on Done, reduced motion, focus rings and 44px targets (motion pass and checklist), then re-render and compare against section 1.
+## 5. Result
+Applied in unslop's pass order:
+1. **Tokens, type and shared components.** `src/index.css` holds the ramp, the bench colours, the 4px type scale and the motion curve. Button, Card, Header, FileCard, SaveCard, RangeBar and Preview were rebuilt on them, and a focus ring and reduced motion were added globally. shadcn/ui was **not** added. The app has two base components, and the native select and checkbox are already accessible, so a component library would add dependencies without changing what people see.
+2. **Screens.** Pick uses the mat as the drop zone, with a loose strip of film. Choose shows the strip diagrams. Edit has the film strip on the mat. Join has tape over the seam between files. Saving shows progress only. Done has the splice. The copy was fixed along the way.
+3. **Check.** Every item in section 1 is gone. The only gradients left are the painted film frames, which are content. The only spinner left shows a file being read right now. All tap targets are at least 44px. No screen scrolls sideways at 320, 390 or 1440px. The save, join and interaction end-to-end runs and the 39 unit and integration tests pass.
+
+Also fixed on the way: after opening Change file type and going back to another task, the app kept the converted format, so a video could be saved as MP3 by accident.

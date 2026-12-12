@@ -58,7 +58,7 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
                 <select
                   value={format}
                   onChange={(e) => setFormat(e.target.value as typeof format)}
-                  className="appearance-none h-10 pl-3 pr-8 border border-line-strong rounded-control text-ink font-semibold bg-card cursor-pointer hover:bg-raised transition-colors"
+                  className="appearance-none h-11 pl-3 pr-8 border border-line-strong rounded-control text-ink font-semibold bg-card cursor-pointer hover:bg-raised transition-colors"
                 >
                   {formatsFor(hasVideo).map((id) => (
                     <option key={id} value={id}>

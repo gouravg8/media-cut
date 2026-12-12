@@ -1,7 +1,7 @@
 # Design v3: "The cutting mat"
 
-> Status: **Proposal, awaiting approval.** Mockups: [`mockups/v3/overview.png`](./mockups/v3/overview.png)
-> Made with the `frontend-design` skill. The app-relevant rules from `design-taste-frontend` are included; `shadcn/ui` is used for the components.
+> Status: **Built**, with the unslop changes in [UNSLOP.md](./UNSLOP.md), which win where the two differ. Mockups: [`mockups/v3/overview.png`](./mockups/v3/overview.png)
+> Made with the `frontend-design` skill. The app-relevant rules from `design-taste-frontend` are included.
 > Reviewed with the `unslop` plugin: see [UNSLOP.md](./UNSLOP.md) for the audit and the changes it makes to this proposal.
 
 ## Brief (unchanged)

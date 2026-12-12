@@ -145,7 +145,7 @@ export function PartEditor({ onSave }: { onSave(): void }) {
                       e.stopPropagation();
                       s.deleteRemoved(i);
                     }}
-                    className="size-9 -mr-1 grid place-items-center rounded-control text-faint hover:text-remove-ink hover:bg-remove-soft cursor-pointer transition-colors"
+                    className="size-11 -mr-2 grid place-items-center rounded-control text-faint hover:text-remove-ink hover:bg-remove-soft cursor-pointer transition-colors"
                   >
                     <X />
                   </button>
