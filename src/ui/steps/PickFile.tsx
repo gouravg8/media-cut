@@ -18,9 +18,9 @@ export function PickFile() {
   };
 
   return (
-    <div className="flex flex-col items-center px-6 py-9 text-center">
-      <h1 className="text-[34px] font-bold tracking-tight">Edit your audio or video in seconds</h1>
-      <p className="text-muted text-[19px] mt-1.5">
+    <div className="flex flex-col items-center px-4 sm:px-6 py-6 sm:py-9 text-center">
+      <h1 className="text-[28px] sm:text-[34px] leading-tight font-bold tracking-tight">Edit your audio or video in seconds</h1>
+      <p className="text-muted text-[17px] sm:text-[19px] mt-2 max-w-[60ch]">
         Cut, remove a part, join files or change the file type, all on your own computer.
       </p>
 
@@ -35,16 +35,16 @@ export function PickFile() {
           setOver(false);
           open(e.dataTransfer.files);
         }}
-        className={`w-full max-w-[860px] mt-8 px-10 py-14 rounded-[22px] border-[2.5px] border-dashed flex flex-col items-center transition ${
+        className={`w-full max-w-[860px] mt-6 sm:mt-8 px-5 sm:px-10 py-8 sm:py-14 rounded-[22px] border-[2.5px] border-dashed flex flex-col items-center transition ${
           over ? 'border-primary bg-primary-soft' : 'border-indigo-200 dark:border-indigo-900 bg-card'
         }`}
       >
-        <div className="size-24 rounded-full bg-primary-soft text-primary grid place-items-center">
+        <div className="hidden sm:grid size-24 rounded-full bg-primary-soft text-primary place-items-center">
           <Upload className="size-11" />
         </div>
-        <h2 className="text-[28px] font-bold mt-5">Drop your audio or video here</h2>
-        <div className="text-muted my-3.5">or</div>
-        <Button variant="primary" size="lg" onClick={() => input.current?.click()}>
+        <h2 className="hidden sm:block text-[28px] font-bold mt-5">Drop your audio or video here</h2>
+        <div className="hidden sm:block text-muted my-3.5">or</div>
+        <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => input.current?.click()}>
           <FolderOpen /> Choose a file
         </Button>
         <input ref={input} type="file" accept={ACCEPT} hidden onChange={(e) => open(e.target.files)} />
@@ -57,7 +57,7 @@ export function PickFile() {
         </div>
       </div>
 
-      <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 mt-8">
+      <ul className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-3 mt-6 sm:mt-8 text-left text-[15px] sm:text-base">
         {[
           [Lock, 'Your file is never uploaded'],
           [UserRound, 'No sign-up needed'],
@@ -67,7 +67,7 @@ export function PickFile() {
           const I = Icon as typeof Lock;
           return (
             <li key={text as string} className="flex items-center gap-2.5 text-muted">
-              <span className="size-[38px] rounded-[10px] bg-card border border-line grid place-items-center text-keep">
+              <span className="size-[38px] shrink-0 rounded-[10px] bg-card border border-line grid place-items-center text-keep">
                 <I className="size-[19px]" />
               </span>
               {text as string}

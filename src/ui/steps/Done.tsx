@@ -14,12 +14,12 @@ export function Done() {
   if (!result) return null;
 
   return (
-    <div className="grid place-items-center px-6 py-16">
-      <Card className="w-full max-w-[560px] p-10 text-center">
+    <div className="grid place-items-center px-4 sm:px-6 py-8 sm:py-16">
+      <Card className="w-full max-w-[560px] p-6 sm:p-10 text-center">
         <div className="size-24 mx-auto rounded-full bg-keep text-white grid place-items-center ring-[12px] ring-keep-soft">
           <Check className="size-12" strokeWidth={3} />
         </div>
-        <h2 className="text-[28px] font-bold mt-7">Done! Your file is saved.</h2>
+        <h2 className="text-[24px] sm:text-[28px] font-bold mt-7">Done! Your file is saved.</h2>
         <p className="text-muted text-lg mt-1.5">It's in your Downloads folder.</p>
 
         <div className="flex items-center gap-4 p-3.5 mt-7 text-left border border-line rounded-xl bg-bg">
@@ -30,13 +30,13 @@ export function Done() {
           </div>
         </div>
 
-        <div className="flex gap-3 mt-7">
-          <Button variant="primary" size="lg" className="flex-1 !px-5" onClick={() => window.open(result.url, '_blank')}>
+        <div className="flex flex-col sm:flex-row gap-3 mt-7">
+          <Button variant="primary" size="lg" className="w-full sm:flex-1 !px-5" onClick={() => window.open(result.url, '_blank')}>
             <ExternalLink /> Open file
           </Button>
-          <Button size="lg" className="flex-1 !px-5" onClick={startOver}>Edit another file</Button>
+          <Button size="lg" className="w-full sm:flex-1 !px-5" onClick={startOver}>Edit another file</Button>
         </div>
-        <div className="flex justify-center gap-5 mt-5 text-[15px]">
+        <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5 text-[15px]">
           <button className="text-primary font-semibold hover:underline cursor-pointer inline-flex items-center gap-1.5" onClick={downloadResult}>
             <Download className="size-4" /> Download again
           </button>

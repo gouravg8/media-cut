@@ -21,16 +21,16 @@ export function Saving() {
 
   if (error) {
     return (
-      <div className="grid place-items-center px-6 py-16">
-        <Card className="w-full max-w-[560px] p-10 text-center">
+      <div className="grid place-items-center px-4 sm:px-6 py-8 sm:py-16">
+        <Card className="w-full max-w-[560px] p-6 sm:p-10 text-center">
           <div className="size-24 mx-auto rounded-full bg-remove-soft text-remove grid place-items-center">
             <TriangleAlert className="size-12" />
           </div>
           <h2 className="text-[28px] font-bold mt-6">Sorry, that didn't work</h2>
           <p className="text-muted text-lg mt-1.5">{error}</p>
-          <div className="flex gap-3 mt-7">
-            <Button className="flex-1" onClick={() => goTo('edit')}>Go back</Button>
-            <Button variant="primary" className="flex-1" onClick={() => { started.current = Date.now(); startSave(); }}>Try again</Button>
+          <div className="flex flex-col-reverse sm:flex-row gap-3 mt-7">
+            <Button className="w-full sm:flex-1" onClick={() => goTo('edit')}>Go back</Button>
+            <Button variant="primary" className="w-full sm:flex-1" onClick={() => { started.current = Date.now(); startSave(); }}>Try again</Button>
           </div>
           <details className="mt-6 text-left text-sm text-muted">
             <summary className="cursor-pointer">Technical details</summary>
@@ -46,8 +46,8 @@ export function Saving() {
   const pct = Math.round(progress * 100);
 
   return (
-    <div className="grid place-items-center px-6 py-16">
-      <Card className="w-full max-w-[560px] p-10 text-center" aria-live="polite">
+    <div className="grid place-items-center px-4 sm:px-6 py-8 sm:py-16">
+      <Card className="w-full max-w-[560px] p-6 sm:p-10 text-center" aria-live="polite">
         <div className="size-24 mx-auto rounded-full border-[9px] border-primary-soft border-t-primary animate-spin" />
         <h2 className="text-[28px] font-bold mt-6">Saving your file…</h2>
         <p className="text-muted text-lg mt-1.5">This happens on your computer. Keep this tab open.</p>

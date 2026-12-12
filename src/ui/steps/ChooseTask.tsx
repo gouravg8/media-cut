@@ -34,7 +34,7 @@ export function ChooseTask() {
   if (!src) return null;
 
   return (
-    <div className="w-full max-w-[1000px] mx-auto px-6 py-9">
+    <div className="w-full max-w-[1000px] mx-auto px-4 sm:px-6 py-5 sm:py-9">
       <Card>
         <FileCard src={src}>
           <button className="text-primary font-semibold hover:underline cursor-pointer" onClick={startOver}>
@@ -50,7 +50,7 @@ export function ChooseTask() {
       )}
 
       {saved && (
-        <Card className="mt-5 p-5 flex flex-wrap items-center gap-4 border-primary/40 bg-primary-soft">
+        <Card className="mt-5 p-4 sm:p-5 flex flex-wrap items-center gap-4 border-primary/40 bg-primary-soft">
           <span className="size-12 rounded-xl bg-card text-primary grid place-items-center shrink-0">
             <History className="size-6" />
           </span>
@@ -58,33 +58,33 @@ export function ChooseTask() {
             <div className="font-bold text-lg">Welcome back! You were editing this file.</div>
             <div className="text-muted">{describeSaved(saved)}</div>
           </div>
-          <div className="ml-auto flex gap-2.5">
+          <div className="w-full sm:w-auto sm:ml-auto grid grid-cols-2 sm:flex gap-2.5">
             <Button onClick={() => { forget(src.file); setSaved(null); }}>Start fresh</Button>
             <Button variant="primary" onClick={() => resume(saved)}>Continue</Button>
           </div>
         </Card>
       )}
 
-      <h2 className="mt-8 text-[30px] font-bold tracking-tight">What do you want to do?</h2>
-      <div className="grid md:grid-cols-2 gap-5 mt-4">
+      <h2 className="mt-6 sm:mt-8 text-[24px] sm:text-[30px] font-bold tracking-tight">What do you want to do?</h2>
+      <div className="grid md:grid-cols-2 gap-3 sm:gap-5 mt-4">
         {TASKS.map(({ id, title, text, eg, Icon, tone }) => (
           <button
             key={id}
             disabled={!ready}
             onClick={() => chooseTask(id)}
-            className="group text-left bg-card border border-line rounded-[var(--radius-card)] shadow-[var(--shadow-card)] p-6 flex items-center gap-5 transition cursor-pointer
+            className="group text-left bg-card border border-line rounded-[var(--radius-card)] shadow-[var(--shadow-card)] p-4 sm:p-6 flex items-center gap-4 sm:gap-5 transition cursor-pointer
                        hover:border-primary hover:ring-1 hover:ring-primary hover:shadow-[0_10px_30px_rgba(79,70,229,.18)]
                        focus-visible:outline-3 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-wait"
           >
-            <span className={`size-[68px] rounded-2xl grid place-items-center shrink-0 ${tone}`}>
-              <Icon className="size-8" />
+            <span className={`size-12 sm:size-[68px] rounded-xl sm:rounded-2xl grid place-items-center shrink-0 ${tone}`}>
+              <Icon className="size-6 sm:size-8" />
             </span>
             <span className="min-w-0">
-              <span className="block text-[23px] font-bold">{title}</span>
+              <span className="block text-[20px] sm:text-[23px] font-bold leading-snug">{title}</span>
               <span className="block text-muted">{text}</span>
               <span className="block text-faint text-[15px] mt-1">{eg}</span>
             </span>
-            <ArrowRight className="ml-auto size-6 text-faint group-hover:text-primary shrink-0" />
+            <ArrowRight className="hidden sm:block ml-auto size-6 text-faint group-hover:text-primary shrink-0" />
           </button>
         ))}
       </div>

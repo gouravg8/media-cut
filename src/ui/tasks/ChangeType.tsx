@@ -16,7 +16,7 @@ export function ChangeType({ onSave }: { onSave(): void }) {
   const same = format === current;
 
   return (
-    <div className="w-full max-w-[1160px] mx-auto px-6 pt-6 pb-8">
+    <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-32 lg:pb-8">
       <TaskHeader title="Change file type" tip="Pick the type you need" />
 
       <div className="grid lg:grid-cols-[1fr_330px] gap-5 mt-4">
@@ -62,7 +62,7 @@ const article = (f: FormatId) => (/^[aeiou]/i.test(FORMATS[f].label) || f === 'm
 
 function Group({ title, Icon, children }: { title: string; Icon: typeof Film; children: React.ReactNode }) {
   return (
-    <section className="mt-6">
+    <section className="mt-5 sm:mt-6">
       <h2 className="flex items-center gap-2 text-lg font-bold"><Icon className="size-5 text-muted" /> {title}</h2>
       <div className="grid sm:grid-cols-2 gap-3 mt-3" role="radiogroup" aria-label={title}>{children}</div>
     </section>

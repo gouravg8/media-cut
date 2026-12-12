@@ -18,8 +18,8 @@ const variants = {
 };
 
 const sizes = {
-  md: 'h-[52px] px-6 text-[18px] rounded-xl [&_svg]:size-5',
-  lg: 'h-16 px-10 text-[21px] rounded-[14px] [&_svg]:size-6',
+  md: 'h-[52px] px-3.5 sm:px-6 text-[17px] sm:text-[18px] rounded-xl [&_svg]:size-5',
+  lg: 'h-14 sm:h-16 px-6 sm:px-10 text-[19px] sm:text-[21px] rounded-[14px] [&_svg]:size-6',
 };
 
 export function Button({ variant = 'secondary', size = 'md', className = '', ...rest }: Props) {

@@ -23,16 +23,16 @@ export function describe(src: Source): string {
 
 export function FileCard({ src, children, className = '' }: { src: Source; children?: ReactNode; className?: string }) {
   return (
-    <div className={`flex items-center gap-4 p-4 ${className}`}>
-      <Thumb src={src} className="w-28 h-16 shrink-0" />
-      <div className="min-w-0">
-        <div className="font-bold text-[19px] truncate">{src.file.name}</div>
-        <div className={`text-base flex items-center gap-2 ${src.error ? 'text-remove' : 'text-muted'}`}>
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:p-4 ${className}`}>
+      <Thumb src={src} className="w-20 h-12 sm:w-28 sm:h-16 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <div className="font-bold text-[17px] sm:text-[19px] truncate">{src.file.name}</div>
+        <div className={`text-[15px] sm:text-base flex items-center gap-2 ${src.error ? 'text-remove' : 'text-muted'}`}>
           {src.error ? <TriangleAlert className="size-4" /> : !src.info ? <Loader2 className="size-4 animate-spin" /> : src.info.hasVideo ? <Film className="size-4" /> : <Music className="size-4" />}
           {describe(src)}
         </div>
       </div>
-      {children && <div className="ml-auto flex items-center gap-2 shrink-0">{children}</div>}
+      {children && <div className="w-full sm:w-auto sm:ml-auto flex items-center justify-end gap-2 shrink-0">{children}</div>}
     </div>
   );
 }

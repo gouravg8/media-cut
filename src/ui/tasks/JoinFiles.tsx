@@ -36,15 +36,15 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
         : null;
 
   return (
-    <div className="w-full max-w-[1160px] mx-auto px-6 pt-6 pb-8">
+    <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-32 lg:pb-8">
       <TaskHeader title="Join files" tip="Put the files in the order you want them to play" />
 
       <div className="grid lg:grid-cols-[1fr_330px] gap-5 mt-4">
         <div className="min-w-0">
-          <ol className="space-y-3">
+          <ol className="flex flex-col gap-3">
             {files.map((f, i) => (
-              <li key={f.id} className="flex items-center gap-3">
-                <span className="size-9 shrink-0 rounded-full bg-primary-soft text-primary font-bold grid place-items-center">{i + 1}</span>
+              <li key={f.id} className="flex items-start sm:items-center gap-2 sm:gap-3">
+                <span className="mt-4 sm:mt-0 size-7 sm:size-9 text-sm sm:text-base shrink-0 rounded-full bg-primary-soft text-primary font-bold grid place-items-center">{i + 1}</span>
                 <Card className="flex-1 min-w-0">
                   <FileCard src={f}>
                     <IconButton label="Move up" disabled={i === 0} onClick={() => s.moveSource(f.id, -1)}><ArrowUp /></IconButton>
@@ -56,8 +56,8 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
             ))}
           </ol>
 
-          <div className="flex flex-wrap gap-3 mt-5 ml-12">
-            <Button variant="primary" onClick={() => input.current?.click()}>
+          <div className="flex flex-wrap gap-3 mt-5 sm:ml-12">
+            <Button variant="primary" className="flex-1 sm:flex-none" onClick={() => input.current?.click()}>
               <Plus /> Add {files.length < 2 ? 'another' : 'more'} file{files.length < 2 ? '' : 's'}
             </Button>
             <Button onClick={s.undo} disabled={s.history.length === 0}>
@@ -67,7 +67,7 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
           </div>
 
           {anyVideo && files.some((f) => f.info && !f.info.hasVideo) && (
-            <p className="mt-5 ml-12 text-muted">Audio files will show a black screen while they play in the video.</p>
+            <p className="mt-5 sm:ml-12 text-muted">Audio files will show a black screen while they play in the video.</p>
           )}
         </div>
 

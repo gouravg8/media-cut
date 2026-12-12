@@ -20,7 +20,7 @@ export function Preview({ src, media, time, playing, onToggle }: Props) {
 
   return (
     <div
-      className={`relative h-[372px] rounded-2xl overflow-hidden grid place-items-center cursor-pointer ${isVideo ? 'bg-black' : 'bg-primary-soft'}`}
+      className={`relative rounded-2xl overflow-hidden grid place-items-center cursor-pointer ${isVideo ? 'bg-black aspect-video lg:aspect-auto lg:h-[372px]' : 'bg-primary-soft h-52 sm:h-[372px]'}`}
       onClick={onToggle}
     >
       {/* A <video> element plays audio files too; for audio it simply stays invisible. */}
@@ -34,11 +34,11 @@ export function Preview({ src, media, time, playing, onToggle }: Props) {
       />
 
       {!isVideo && src.peaks && (
-        <Wave peaks={src.peaks} progress={duration ? time / duration : 0} className="absolute inset-x-8 inset-y-16 text-primary" />
+        <Wave peaks={src.peaks} progress={duration ? time / duration : 0} className="absolute inset-x-4 sm:inset-x-8 inset-y-10 sm:inset-y-16 text-primary" />
       )}
 
       {failed ? (
-        <div className="relative z-10 max-w-md text-center bg-card/95 rounded-xl p-5 shadow-[var(--shadow-card)]">
+        <div className="relative z-10 max-w-md mx-4 text-center bg-card/95 rounded-xl p-4 sm:p-5 shadow-[var(--shadow-card)]">
           <TriangleAlert className="size-7 mx-auto text-amber" />
           <p className="font-semibold mt-2">Your browser can't play this file type</p>
           <p className="text-muted text-[15px] mt-1">You can still choose the parts with the bar below and save. It will work.</p>
@@ -47,7 +47,7 @@ export function Preview({ src, media, time, playing, onToggle }: Props) {
         <button
           type="button"
           aria-label={playing ? 'Pause' : 'Play'}
-          className={`relative z-10 size-[84px] rounded-full bg-white/92 text-primary grid place-items-center shadow-[0_8px_24px_rgba(0,0,0,.18)] transition-opacity cursor-pointer ${
+          className={`relative z-10 size-16 sm:size-[84px] rounded-full bg-white/92 text-primary grid place-items-center shadow-[0_8px_24px_rgba(0,0,0,.18)] transition-opacity cursor-pointer ${
             playing ? 'opacity-0 hover:opacity-100' : ''
           }`}
         >

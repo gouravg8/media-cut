@@ -26,7 +26,8 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
   const setSmaller = useStore((s) => s.setSmaller);
 
   return (
-    <Card className="p-6 flex flex-col">
+    <>
+    <Card className="p-5 sm:p-6 flex flex-col">
       <h3 className="text-[15px] text-muted font-semibold uppercase tracking-wider">Your new file</h3>
       <div className="mt-3 text-[34px] font-extrabold tracking-tight leading-tight">{formatLength(newLength)}</div>
       {oldLength !== undefined && (
@@ -41,12 +42,15 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
 
       <div className="flex-1 min-h-6" />
 
-      {problem && <p className="text-remove font-medium mb-3">{problem}</p>}
-      <Button variant="primary" size="lg" className="w-full" disabled={!!problem} onClick={onSave}>
-        <Check /> Save
-      </Button>
+      {/* Desktop Save; on phones the bottom bar below takes over. */}
+      <div className="hidden lg:block">
+        {problem && <p className="text-remove font-medium mb-3">{problem}</p>}
+        <Button variant="primary" size="lg" className="w-full" disabled={!!problem} onClick={onSave}>
+          <Check /> Save
+        </Button>
+      </div>
 
-      <div className="mt-4 text-base text-muted flex flex-col gap-2.5">
+      <div className="lg:mt-4 text-base text-muted flex flex-col gap-2.5">
         {!hideFormat && (
           <label className="flex items-center gap-2.5">
             Save as
@@ -72,5 +76,20 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
         </label>
       </div>
     </Card>
+
+    {/* Phones: Save stays one tap away at the bottom of the screen. */}
+    <div className="lg:hidden fixed inset-x-0 bottom-0 z-20 bg-card/95 backdrop-blur border-t border-line px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+      {problem && <p className="text-remove font-medium text-[15px] mb-2">{problem}</p>}
+      <div className="flex items-center gap-3">
+        <div className="min-w-0">
+          <div className="text-muted text-sm">New file</div>
+          <div className="font-extrabold text-xl leading-tight whitespace-nowrap">{formatLength(newLength)}</div>
+        </div>
+        <Button variant="primary" className="ml-auto flex-1 max-w-[220px]" disabled={!!problem} onClick={onSave}>
+          <Check /> Save
+        </Button>
+      </div>
+    </div>
+    </>
   );
 }

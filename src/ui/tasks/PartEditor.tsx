@@ -58,22 +58,25 @@ export function PartEditor({ onSave }: { onSave(): void }) {
   };
 
   return (
-    <div className="w-full max-w-[1160px] mx-auto px-6 pt-6 pb-8">
-      <div className="flex items-center gap-3.5">
+    <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-32 lg:pb-8">
+      <div className="flex items-center gap-3">
         <button onClick={() => s.goTo('task')} aria-label="Back" className="size-11 rounded-xl border border-line bg-card grid place-items-center cursor-pointer hover:border-faint">
           <ArrowLeft className="size-5" />
         </button>
-        <h1 className="text-[28px] font-bold tracking-tight">{isKeep ? 'Keep only a part' : 'Remove a part'}</h1>
+        <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight">{isKeep ? 'Keep only a part' : 'Remove a part'}</h1>
         <p className="ml-auto text-muted hidden md:block">
           {isKeep ? 'Drag the green box over the part you want to keep' : "Drag the red box over the part you don't want"}
         </p>
       </div>
+      <p className="md:hidden text-muted mt-2">
+        {isKeep ? 'Drag the green box over the part you want to keep.' : "Drag the red box over the part you don't want."}
+      </p>
 
       <div className="grid lg:grid-cols-[1fr_330px] gap-5 mt-4">
         <div className="min-w-0">
           <Preview src={src} media={player.media} time={player.time} playing={player.playing} onToggle={player.toggle} />
 
-          <Card className="mt-5 px-5 pt-3 pb-4">
+          <Card className="mt-4 sm:mt-5 px-4 sm:px-5 pt-3 pb-4">
             <RangeBar
               duration={duration}
               kind={isKeep ? 'keep' : 'remove'}
@@ -90,12 +93,12 @@ export function PartEditor({ onSave }: { onSave(): void }) {
           </Card>
 
           {current && (
-            <div className="mt-3.5 flex flex-wrap items-center gap-3 text-lg">
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[17px] sm:text-lg">
               {isKeep ? 'Keep from' : 'Remove from'}
               <Pill keep={isKeep}>{formatClock(current.start, duration < 120)}</Pill> to
               <Pill keep={isKeep}>{formatClock(current.end, duration < 120)}</Pill>
               <span className="text-muted">({formatLength(current.end - current.start)})</span>
-              <span className="ml-auto flex gap-1">
+              <span className="w-full sm:w-auto sm:ml-auto grid grid-cols-2 sm:flex gap-1">
                 <Button variant="ghost" className="!h-10 !px-3 !text-base" onClick={() => setEdge('start')} title="Move the start to where the video is now">
                   <ArrowLeftToLine /> Start at {formatClock(player.time)}
                 </Button>
@@ -106,7 +109,7 @@ export function PartEditor({ onSave }: { onSave(): void }) {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-3 mt-4">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 mt-4">
             <Button onClick={playResult}>
               {player.mode === 'result' && player.playing ? <><Square className="fill-current" /> Stop</> : <><Play className="fill-current" /> Play result</>}
             </Button>
@@ -114,7 +117,7 @@ export function PartEditor({ onSave }: { onSave(): void }) {
               <Undo2 /> Undo
             </Button>
             {!isKeep && (
-              <Button onClick={s.addRemoved}>
+              <Button className="col-span-2" onClick={s.addRemoved}>
                 <Plus /> Remove another part
               </Button>
             )}
