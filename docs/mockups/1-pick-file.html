@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>1 · Pick a file</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .drop { width: 860px; margin-top: 34px; padding: 56px 40px; border: 2.5px dashed #C7D2FE; background: #fff;
+          border-radius: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .drop .bubble { width: 96px; height: 96px; border-radius: 50%; background: var(--primary-soft); color: var(--primary);
+                  display: grid; place-items: center; font-size: 44px; }
+  .drop h2 { font-size: 28px; margin-top: 22px; }
+  .drop .or { color: var(--muted); margin: 14px 0 18px; font-size: 18px; }
+  .types { margin-top: 24px; display: flex; gap: 10px; color: var(--muted); font-size: 15px; align-items: center; }
+  .chip { padding: 5px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-weight: 600; font-size: 14px; }
+  .promises { display: flex; gap: 22px; margin-top: 30px; }
+  .promise { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 17px; }
+  .promise .ic { width: 38px; height: 38px; border-radius: 10px; background: #fff; border: 1px solid var(--border);
+                 display: grid; place-items: center; color: var(--keep); font-size: 19px; }
+</style></head>
+<body>
+  <div class="header">
+    <div class="brand"><div class="logo"><i data-i="scissors"></i></div>Local Media Alter</div>
+    <div class="steps">
+      <div class="step active"><div class="n">1</div>Pick a file</div><div class="step-line"></div>
+      <div class="step"><div class="n">2</div>Choose what to do</div><div class="step-line"></div>
+      <div class="step"><div class="n">3</div>Adjust &amp; save</div>
+    </div>
+    <div class="safe"><span><i data-i="lock"></i>Stays on this computer</span></div>
+  </div>
+
+  <div class="main">
+    <h1>Edit your audio or video in seconds</h1>
+    <div class="sub">Cut, remove a part, join files or change the file type, all on your own computer.</div>
+
+    <div class="drop">
+      <div class="bubble"><i data-i="upload"></i></div>
+      <h2>Drop your audio or video here</h2>
+      <div class="or">or</div>
+      <div class="btn primary big"><i data-i="folder"></i>Choose a file</div>
+      <div class="types">Works with
+        <span class="chip">MP4</span><span class="chip">MOV</span><span class="chip">MP3</span>
+        <span class="chip">WAV</span><span class="chip">M4A</span><span class="chip">WebM</span>
+        and more
+      </div>
+    </div>
+
+    <div class="promises">
+      <div class="promise"><div class="ic"><i data-i="lock"></i></div>Your file is never uploaded</div>
+      <div class="promise"><div class="ic"><i data-i="user"></i></div>No sign-up needed</div>
+      <div class="promise"><div class="ic"><i data-i="wifioff"></i></div>Works without internet</div>
+      <div class="promise"><div class="ic"><i data-i="sparkle"></i></div>Free, no watermark</div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>3 · Remove a part</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .main { padding-top: 22px; }
+  .top { width: 1160px; display: flex; align-items: center; gap: 14px; }
+  .back { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: #fff;
+          display: grid; place-items: center; font-size: 20px; }
+  .top h1 { font-size: 28px; }
+  .top .tip { margin-left: auto; color: var(--muted); font-size: 16px; }
+  .work { width: 1160px; display: grid; grid-template-columns: 1fr 330px; gap: 22px; margin-top: 18px; }
+
+  .preview { height: 372px; border-radius: 16px; display: grid; place-items: center; }
+  .playbig { width: 84px; height: 84px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--primary);
+             display: grid; place-items: center; font-size: 34px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding-left: 6px; }
+  .time { position: absolute; left: 16px; bottom: 14px; background: rgba(17,24,39,.65); color: #fff; padding: 4px 10px;
+          border-radius: 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .barwrap { margin-top: 20px; padding: 18px 22px 16px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); }
+  .bar { position: relative; height: 72px; margin-top: 30px; border-radius: 12px; overflow: visible; }
+  .strip { position: absolute; inset: 0; border-radius: 12px; overflow: hidden; display: flex; }
+  .strip div { flex: 1; border-right: 2px solid #fff; }
+  .remove { position: absolute; top: -4px; bottom: -4px; left: 32%; width: 11.2%; background: rgba(239,68,68,.55);
+            border: 3px solid var(--remove); border-radius: 10px;
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 8px, transparent 8px 16px); }
+  .remove .tag { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+                 background: var(--remove); color: #fff; font-weight: 700; font-size: 15px; padding: 4px 12px; border-radius: 8px; }
+  .handle { position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--remove);
+            transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .playhead { position: absolute; top: -10px; bottom: -10px; left: 21%; width: 3px; background: var(--primary); border-radius: 2px; }
+  .playhead::before { content: ""; position: absolute; top: -6px; left: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--primary); }
+  .ticks { display: flex; justify-content: space-between; color: #9CA3AF; font-size: 14px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+
+  .sentence { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-size: 18px; }
+  .pill { padding: 6px 12px; border-radius: 10px; background: var(--remove-soft); color: #B91C1C; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; gap: 12px; margin-top: 16px; }
+
+  .side { padding: 24px; display: flex; flex-direction: column; }
+  .side h3 { font-size: 15px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .len { margin-top: 12px; display: flex; align-items: baseline; gap: 10px; }
+  .len .old { color: #9CA3AF; text-decoration: line-through; font-size: 19px; }
+  .len .new { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+  .removed-list { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 16px; }
+  .removed-list .row { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 12px; height: 12px; border-radius: 4px; background: var(--remove); }
+  .removed-list .x { margin-left: auto; color: var(--muted); font-size: 15px; }
+  .spacer { flex: 1; }
+  .tipbox { margin-top: 22px; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); color: #3730A3;
+            font-size: 16px; line-height: 1.5; }
+  .tipbox > b:first-child { display: block; margin-bottom: 2px; }
+  .save { width: 100%; justify-content: center; }
+  .opts { margin-top: 14px; font-size: 16px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; }
+  .opts .row { display: flex; align-items: center; gap: 10px; }
+  .box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #D1D5DB; background: #fff; }
+  .select { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border);
+            border-radius: 8px; color: var(--text); font-weight: 600; background: #fff; }
+</style></head>
+<body>
+  <div class="header">
+    <div class="brand"><div class="logo"><i data-i="scissors"></i></div>Local Media Alter</div>
+    <div class="steps">
+      <div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step-line"></div>
+      <div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step-line"></div>
+      <div class="step active"><div class="n">3</div>Adjust &amp; save</div>
+    </div>
+    <div class="safe"><span><i data-i="lock"></i>Stays on this computer</span></div>
+  </div>
+
+  <div class="main">
+    <div class="top">
+      <div class="back"><i data-i="back"></i></div>
+      <h1>Remove a part</h1>
+      <div class="tip">Drag the red box over the part you don't want</div>
+    </div>
+
+    <div class="work">
+      <div>
+        <div class="preview scene">
+          <div class="playbig"><i data-i="play"></i></div>
+          <div class="time">0:53 / 4:10</div>
+        </div>
+
+        <div class="card barwrap">
+          <div class="bar">
+            <div class="strip">
+              <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div>
+              <div class="scene dusk"></div><div class="scene dusk"></div><div class="scene sea"></div><div class="scene sea"></div>
+              <div class="scene sea"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+            </div>
+            <div class="playhead"></div>
+            <div class="remove">
+              <div class="tag">This part will be removed</div>
+            </div>
+            <div class="handle" style="left:32%"></div>
+            <div class="handle" style="left:43.2%"></div>
+          </div>
+          <div class="ticks"><span>0:00</span><span>0:50</span><span>1:40</span><span>2:30</span><span>3:20</span><span>4:10</span></div>
+        </div>
+
+        <div class="sentence">Remove from <span class="pill">1:20</span> to <span class="pill">1:48</span>
+          <span style="color:var(--muted)">(28 seconds)</span></div>
+        <div class="actions">
+          <div class="btn"><i data-i="play"></i>Play result</div>
+          <div class="btn"><i data-i="undo"></i>Undo</div>
+          <div class="btn"><i data-i="plus"></i>Remove another part</div>
+        </div>
+      </div>
+
+      <div class="card side">
+        <h3>Your new file</h3>
+        <div class="len"><span class="new">3 min 42 sec</span></div>
+        <div style="color:var(--muted); font-size:16px; margin-top:2px;">was <span class="old">4 min 10 sec</span></div>
+        <div class="removed-list">
+          <div class="row"><span class="dot"></span>Removing 1:20 – 1:48<span class="x">28 sec</span></div>
+        </div>
+        <div class="tipbox">
+          <b>Tip</b> Press <b>Play result</b> to watch your new video before saving. Made a mistake? Press <b>Undo</b>.
+        </div>
+        <div class="spacer"></div>
+        <div class="btn primary big save"><i data-i="check"></i>Save</div>
+        <div class="opts">
+          <div class="row">Save as <span class="select">MP4 video <i data-i="chevron"></i></span></div>
+          <div class="row"><span class="box"></span>Make file smaller</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="icons.js"></script>
+</body></html>
