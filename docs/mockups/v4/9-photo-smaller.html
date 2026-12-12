@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+  .main { padding-top: 18px; }
+  .work { display: grid; grid-template-columns: 1fr 330px; gap: 20px; margin-top: 14px; }
+  .q { font-size: 24px; }
+  .choices { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 12px; }
+  .ch { padding: 20px; border-radius: 22px; } .ch b { font: 600 22px Fredoka; display: block; } .ch span { color: var(--muted); font-size: 16px; }
+  .ch.on { border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .list { margin-top: 24px; padding: 8px 20px; }
+  .it { display: grid; grid-template-columns: 76px 1fr auto auto auto; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .it:last-child { border-bottom: 0; }
+  .it .th { width: 76px; height: 56px; border-radius: 10px; }
+  .it .n { font-weight: 600; } .it .old { color: var(--muted); text-decoration: line-through; } .it .new { font-weight: 700; color: var(--keep-ink); background: var(--keep-soft); padding: 3px 12px; border-radius: 999px; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step active"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="top"><div class="back"><i data-i="back"></i></div><h1>Make file smaller</h1><p>Pick where you will send the photos</p></div>
+  <div class="work"><div>
+    <h2 class="q">How small?</h2>
+    <div class="choices">
+      <div class="card ch on"><b>For email or chat</b><span>Small, still looks sharp on a phone</span></div>
+      <div class="card ch"><b>For printing</b><span>Bigger, keeps the detail</span></div>
+      <div class="card ch"><b>As small as possible</b><span>Smallest, may look a little soft</span></div>
+    </div>
+    <div class="card list">
+      <div class="it"><div class="th scene dusk"></div><span class="n">IMG_2041.heic</span><span class="old">4.8 MB</span><i data-i="arrow"></i><span class="new">420 KB</span></div>
+      <div class="it"><div class="th scene"></div><span class="n">IMG_2042.heic</span><span class="old">4.1 MB</span><i data-i="arrow"></i><span class="new">380 KB</span></div>
+      <div class="it"><div class="th scene sea"></div><span class="n">IMG_2050.jpg</span><span class="old">3.7 MB</span><i data-i="arrow"></i><span class="new">350 KB</span></div>
+    </div>
+  </div>
+  <div class="card side"><div class="lbl">Your new photos</div><div class="len">1.1 MB</div><div class="was">was 12.6 MB in all</div><div class="hr"></div>
+    <p class="note" style="margin-top:0">Saved as JPG so they open on any phone or computer</p>
+    <div class="fill"></div><div class="btn primary big save"><i data-i="check"></i>Save 3 photos</div>
+    <div class="opts"><div class="r">Save as <span class="sel">JPG photo <i data-i="chevron"></i></span></div></div></div>
+  </div></div>
+<script src="icons.js"></script></body></html>

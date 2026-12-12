@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+  .file { display: flex; align-items: center; gap: 18px; padding: 14px; border-radius: 24px; }
+  .stack { position: relative; width: 108px; height: 64px; } .stack div { position: absolute; inset: 0; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .file b { font-size: 20px; display: block; font-weight: 600; } .file span { color: var(--muted); font-size: 16px; } .file .btn { margin-left: auto; height: 48px; }
+  .q { margin-top: 26px; }
+  .ph { position: absolute; border-radius: 10px; border: 3px solid #fff; }
+  .cropbox { position: absolute; border: 3px dashed var(--ink); border-radius: 6px; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step active"><div class="n">2</div>Choose what to do</div><div class="step "><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="card file"><div class="stack"><div class="scene sea" style="transform:rotate(-8deg)"></div><div class="scene" style="transform:rotate(5deg)"></div><div class="scene dusk"></div></div>
+    <div><b>3 photos</b><span>IMG_2041.heic, IMG_2042.heic, IMG_2050.jpg, 12.6 MB in all</span></div><div class="btn"><i data-i="plus"></i>Add more photos</div></div>
+  <h2 class="q">What do you want to do?</h2>
+  <div class="tasks3">
+    <div class="card t3 hover"><div class="art" style="background:var(--sun-soft)"><div class="ph scene dusk" style="width:120px;height:84px;left:40px;top:18px"></div><div class="ph scene dusk" style="width:64px;height:45px;left:200px;top:38px"></div><i data-i="arrow" style="position:absolute"></i></div><h3>Make file smaller</h3><p>So it fits in an email or a chat message</p></div>
+    <div class="card t3"><div class="art" style="background:var(--blue-soft)"><div class="ph scene" style="width:160px;height:96px;left:60px;top:12px;opacity:.35"></div><div class="ph scene" style="width:110px;height:66px;left:60px;top:42px"></div></div><h3>Change size</h3><p>Make the picture fewer pixels wide, for a website or a form</p></div>
+    <div class="card t3"><div class="art" style="background:var(--keep-soft)"><div class="ph scene sea" style="width:180px;height:100px;left:70px;top:10px"></div><div class="cropbox" style="width:90px;height:80px;left:120px;top:20px"></div></div><h3>Crop or rotate</h3><p>Cut away the edges, or turn a sideways photo the right way up</p></div>
+    <div class="card t3"><div class="art" style="background:var(--coral-soft)"><span class="chip" style="position:absolute;left:44px">HEIC</span><i data-i="arrow" style="position:absolute"></i><span class="chip on" style="position:absolute;right:56px">JPG</span></div><h3>Change file type</h3><p>Turn iPhone photos into JPG so every computer can open them</p></div>
+    <div class="card t3"><div class="art" style="background:var(--raised)"><div class="ph scene" style="width:70px;height:50px;left:50px;top:20px;transform:rotate(-6deg)"></div><div class="ph scene sea" style="width:70px;height:50px;left:70px;top:50px;transform:rotate(4deg)"></div><i data-i="arrow" style="position:absolute;left:160px"></i><div class="page" style="position:absolute;width:70px;height:96px;right:56px;top:12px;padding:10px;gap:5px"><div class="pic scene" style="height:30px"></div><div class="pic scene sea" style="height:30px"></div></div></div><h3>Turn photos into a PDF</h3><p>Put several photos into one PDF, one photo per page</p></div>
+    <div class="card t3"><div class="art" style="background:var(--remove-soft)"><div class="ph scene dusk" style="width:150px;height:96px;left:60px;top:12px"></div><span class="chip" style="position:absolute;right:40px;top:44px;color:var(--remove-ink);text-decoration:line-through">Location</span></div><h3>Remove hidden details</h3><p>Take out where and when the photo was taken before you share it</p></div>
+  </div></div>
+<script src="icons.js"></script></body></html>

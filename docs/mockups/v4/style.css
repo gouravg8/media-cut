@@ -55,3 +55,34 @@ h2 { font-size: 30px; line-height: 1.2; }
 .ribbon { display: flex; gap: 4px; }
 .ribbon > div { flex: 1; border-radius: 10px; }
 .hatch { background: repeating-linear-gradient(135deg, rgba(217,54,102,.85) 0 7px, rgba(217,54,102,.55) 7px 14px); }
+
+/* shared bits for the extra media mockups */
+.top { display: flex; align-items: center; gap: 14px; }
+.back { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--card); display: grid; place-items: center; }
+.top h1 { font-size: 34px; }
+.top p { margin-left: auto; color: var(--muted); }
+.side { padding: 26px; display: flex; flex-direction: column; }
+.side .lbl { color: var(--muted); }
+.side .len { font: 600 42px/1.1 "Fredoka"; margin-top: 2px; }
+.side .was { color: var(--muted); }
+.hr { height: 1px; background: var(--line); margin: 18px 0 12px; }
+.fill { flex: 1; }
+.save { width: 100%; }
+.opts { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; color: var(--muted); font-size: 16px; }
+.opts .r { display: flex; align-items: center; gap: 10px; }
+.sel { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 2px solid var(--line-strong); border-radius: 999px; color: var(--ink); font-weight: 600; background: var(--card); }
+.note { margin-top: 14px; color: var(--muted); font-size: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--line-strong); background: var(--card); font-weight: 600; font-size: 16px; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.page { background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); padding: 14% 12%; display: flex; flex-direction: column; gap: 7%; position: relative; }
+.page i { display: block; height: 5px; border-radius: 3px; background: #E7DCD4; }
+.page i.h { height: 9px; width: 60%; background: #CDBBAE; }
+.page i.s { width: 70%; }
+.page .pic { height: 26%; border-radius: 5px; }
+.tasks3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+.t3 { padding: 12px 12px 20px; }
+.t3 .art { height: 120px; border-radius: 18px; display: grid; place-items: center; position: relative; overflow: hidden; }
+.t3 h3 { font-size: 23px; margin: 14px 10px 0; }
+.t3 p { color: var(--muted); margin: 2px 10px 0; font-size: 16px; }
+.t3.hover { border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.later { display: inline-block; margin-left: 8px; font: 600 13px "Figtree"; vertical-align: middle; padding: 2px 10px; border-radius: 999px; background: var(--raised); color: var(--muted); }

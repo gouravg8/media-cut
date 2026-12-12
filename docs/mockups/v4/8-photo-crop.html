@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+  .main { padding-top: 18px; }
+  .work { display: grid; grid-template-columns: 1fr 330px; gap: 20px; margin-top: 14px; }
+  .stage { height: 520px; border-radius: 24px; background: var(--ink); position: relative; display: grid; place-items: center; overflow: hidden; }
+  .photo { width: 760px; height: 470px; border-radius: 6px; position: relative; }
+  .shade { position: absolute; background: rgba(43,33,28,.62); }
+  .crop { position: absolute; left: 180px; top: 40px; width: 390px; height: 390px; border: 3px dashed #fff; }
+  .crop .g { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 33%, rgba(255,255,255,.5) 33% calc(33% + 1px), transparent calc(33% + 1px) 66%, rgba(255,255,255,.5) 66% calc(66% + 1px), transparent calc(66% + 1px)), linear-gradient(transparent 33%, rgba(255,255,255,.5) 33% calc(33% + 1px), transparent calc(33% + 1px) 66%, rgba(255,255,255,.5) 66% calc(66% + 1px), transparent calc(66% + 1px)); }
+  .k { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--coral); transform: translate(-50%,-50%); }
+  .row { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
+  .row .sp { flex: 1; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step active"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="top"><div class="back"><i data-i="back"></i></div><h1>Crop or rotate</h1><p>Drag the corners to choose what stays in the photo</p></div>
+  <div class="work"><div>
+    <div class="stage"><div class="photo scene dusk">
+      <div class="shade" style="left:0;top:0;width:180px;bottom:0"></div><div class="shade" style="left:570px;top:0;right:0;bottom:0"></div><div class="shade" style="left:180px;top:0;width:390px;height:40px"></div><div class="shade" style="left:180px;top:430px;width:390px;bottom:0"></div>
+      <div class="crop"><div class="g"></div><span class="k" style="left:0;top:0"></span><span class="k" style="left:100%;top:0"></span><span class="k" style="left:0;top:100%"></span><span class="k" style="left:100%;top:100%"></span></div>
+    </div></div>
+    <div class="row"><span class="chip">Free</span><span class="chip on">Square</span><span class="chip">Wide</span><span class="chip">Tall</span><span class="sp"></span>
+      <div class="btn"><i data-i="rotl"></i>Turn left</div><div class="btn"><i data-i="rotr"></i>Turn right</div></div>
+  </div>
+  <div class="card side"><div class="lbl">Your new photo</div><div class="len">Square</div><div class="was">3024 × 3024 pixels, about 2.1 MB</div><div class="hr"></div>
+    <p class="note" style="margin-top:0">Same crop for all 3 photos. Each photo can be moved on its own after this.</p>
+    <div style="display:flex;gap:8px;margin-top:14px"><div class="scene dusk" style="width:64px;height:64px;border-radius:10px;outline:3px solid var(--ink);outline-offset:2px"></div><div class="scene" style="width:64px;height:64px;border-radius:10px"></div><div class="scene sea" style="width:64px;height:64px;border-radius:10px"></div></div>
+    <div class="fill"></div><div class="btn primary big save"><i data-i="check"></i>Save 3 photos</div>
+    <div class="opts"><div class="r">Save as <span class="sel">JPG photo <i data-i="chevron"></i></span></div></div></div>
+  </div></div>
+<script src="icons.js"></script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+  .drop { position: relative; margin-top: 34px; height: 500px; border-radius: 32px; background: var(--card); display: grid; grid-template-columns: 1fr 560px; align-items: center; padding: 0 64px; }
+  .drop .snip { top: -24px; left: 56px; }
+  .drop h2 { font-size: 36px; } .drop p { color: var(--muted); font-size: 19px; margin-top: 6px; } .drop .btn { margin-top: 28px; }
+  .types { margin-top: 24px; color: var(--muted); font-size: 16px; max-width: 42ch; }
+  .art { position: relative; height: 380px; }
+  .pc { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 10px; }
+  .lab { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); padding: 8px 4px 0; } .lab svg.i { width: 17px; height: 17px; }
+  .vid { left: 0; top: 0; width: 300px; transform: rotate(-5deg); } .vid .ribbon { height: 70px; }
+  .aud { right: 0; top: 30px; width: 240px; transform: rotate(4deg); background: var(--raised); border-color: transparent; }
+  .wave { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 8px; } .wave b { flex: 1; background: var(--coral); border-radius: 3px; }
+  .pho { left: 40px; bottom: 0; width: 220px; transform: rotate(3deg); } .pho .ph { height: 150px; border-radius: 14px; }
+  .pdf { right: 30px; bottom: 10px; width: 190px; transform: rotate(-3deg); } .pdf .page { height: 170px; box-shadow: none; padding: 16% 12%; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step active"><div class="n">1</div>Pick a file</div><div class="step "><div class="n">2</div>Choose what to do</div><div class="step "><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <h1>Edit your videos, songs, photos and PDFs</h1>
+  <p class="lede">Open a file, choose what to change and save a new copy. Nothing is uploaded, and it works offline.</p>
+  <div class="drop cutline"><div class="snip"><i data-i="scissors"></i></div>
+    <div><h2>Drop a file here</h2><p>Or choose one from your computer.</p>
+      <div class="btn primary big"><i data-i="folder"></i>Choose a file</div>
+      <div class="types">Works with videos, songs and voice notes, photos (including iPhone photos) and PDFs.</div></div>
+    <div class="art">
+      <div class="pc vid"><div class="ribbon"><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div><div class="scene sea"></div></div><div class="lab"><i data-i="film"></i>holiday-trip.mp4</div></div>
+      <div class="pc aud"><div class="wave"><b style="height:30%"></b><b style="height:62%"></b><b style="height:44%"></b><b style="height:86%"></b><b style="height:58%"></b><b style="height:30%"></b><b style="height:70%"></b><b style="height:92%"></b><b style="height:40%"></b><b style="height:60%"></b><b style="height:84%"></b><b style="height:36%"></b><b style="height:52%"></b><b style="height:74%"></b><b style="height:28%"></b><b style="height:48%"></b><b style="height:66%"></b><b style="height:34%"></b><b style="height:56%"></b><b style="height:80%"></b><b style="height:42%"></b><b style="height:64%"></b></div><div class="lab"><i data-i="music"></i>voice-note.m4a</div></div>
+      <div class="pc pho"><div class="ph scene dusk"></div><div class="lab"><i data-i="image"></i>IMG_2041.heic</div></div>
+      <div class="pc pdf"><div class="page"><i class="h"></i><i></i><i></i><i class="s"></i><div class="pic scene sea"></div><i></i><i class="s"></i></div><div class="lab"><i data-i="file"></i>lease.pdf</div></div>
+    </div></div></div>
+<script src="icons.js"></script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>
+  .main { padding-top: 18px; }
+  .work { display: grid; grid-template-columns: 1fr 330px; gap: 20px; margin-top: 14px; }
+  .player { height: 250px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: center; padding: 0 36px; position: relative; }
+  .play { width: 88px; height: 88px; border-radius: 50%; background: var(--coral); display: grid; place-items: center; padding-left: 5px; box-shadow: 0 4px 0 var(--coral-deep); } .play svg.i { width: 32px; height: 32px; }
+  .bigwave { display: flex; align-items: center; gap: 4px; height: 130px; } .bigwave b { flex: 1; border-radius: 4px; background: var(--ink); }
+  .bigwave b.p { background: var(--coral); }
+  .clock { position: absolute; right: 24px; top: 18px; color: var(--muted); font-weight: 600; }
+  .name { position: absolute; left: 160px; top: 18px; font-weight: 600; }
+  .bench { margin-top: 14px; padding: 46px 22px 36px; border-radius: 24px; position: relative; }
+  .strip { position: relative; height: 82px; background: var(--raised); border-radius: 14px; }
+  .strip .w { position: absolute; inset: 8px 10px; display: flex; align-items: center; gap: 3px; } .strip .w b { flex: 1; background: #C9B3A4; border-radius: 3px; }
+  .fade { position: absolute; top: 0; bottom: 0; background: rgba(255,247,241,.7); }
+  .keepbox { position: absolute; top: -4px; bottom: -4px; left: 22%; width: 40%; border: 4px solid var(--keep); border-radius: 16px; }
+  .tag { position: absolute; bottom: calc(100% + 18px); left: 42%; transform: translateX(-50%); white-space: nowrap; background: var(--keep-ink); color: #fff; font-weight: 600; font-size: 15px; padding: 4px 12px; border-radius: 999px; }
+  .handle { position: absolute; top: 50%; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid var(--keep); transform: translate(-50%,-50%); display: grid; place-items: center; color: var(--keep-ink); } .handle svg.i { width: 18px; height: 18px; }
+  .ruler { position: absolute; left: 22px; right: 22px; bottom: 8px; display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+  .sentence { margin-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 19px; }
+  .t { padding: 3px 12px; border-radius: 999px; background: var(--keep-soft); color: var(--keep-ink); font-weight: 700; }
+  .sentence .ctl { margin-left: auto; display: flex; gap: 20px; font-size: 17px; }
+  .actions { display: flex; gap: 12px; margin-top: 16px; }
+  .box { width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 7px; background: var(--card); }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step active"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="top"><div class="back"><i data-i="back"></i></div><h1>Keep only a part</h1><p>Drag the green box over the part you want to keep</p></div>
+  <div class="work"><div>
+    <div class="player"><div class="play"><i data-i="play"></i></div><div class="bigwave">
+<b class="p" style="height:30%"></b><b class="p" style="height:62%"></b><b class="p" style="height:44%"></b><b class="p" style="height:86%"></b><b class="p" style="height:58%"></b><b class="p" style="height:30%"></b><b class="p" style="height:70%"></b><b class="p" style="height:92%"></b><b class="p" style="height:40%"></b><b style="height:60%"></b><b style="height:84%"></b><b style="height:36%"></b><b style="height:52%"></b><b style="height:74%"></b><b style="height:28%"></b><b style="height:48%"></b><b style="height:66%"></b><b style="height:34%"></b><b style="height:56%"></b><b style="height:80%"></b><b style="height:42%"></b><b style="height:64%"></b><b style="height:90%"></b><b style="height:38%"></b><b style="height:54%"></b><b style="height:72%"></b><b style="height:26%"></b><b style="height:46%"></b><b style="height:68%"></b><b style="height:32%"></b><b style="height:58%"></b><b style="height:82%"></b><b style="height:44%"></b><b style="height:60%"></b><b style="height:36%"></b><b style="height:70%"></b><b style="height:50%"></b><b style="height:88%"></b><b style="height:30%"></b><b style="height:62%"></b></div>
+      <div class="name">wedding-speech.mp3</div><div class="clock">0:58 / 3:20</div></div>
+    <div class="card bench"><div class="strip"><div class="w"><b style="height:86%"></b><b style="height:58%"></b><b style="height:30%"></b><b style="height:70%"></b><b style="height:92%"></b><b style="height:40%"></b><b style="height:60%"></b><b style="height:84%"></b><b style="height:36%"></b><b style="height:52%"></b><b style="height:74%"></b><b style="height:28%"></b><b style="height:48%"></b><b style="height:66%"></b><b style="height:34%"></b><b style="height:56%"></b><b style="height:80%"></b><b style="height:42%"></b><b style="height:64%"></b><b style="height:90%"></b><b style="height:38%"></b><b style="height:54%"></b><b style="height:72%"></b><b style="height:26%"></b><b style="height:46%"></b><b style="height:68%"></b><b style="height:32%"></b><b style="height:58%"></b><b style="height:82%"></b><b style="height:44%"></b><b style="height:60%"></b><b style="height:36%"></b><b style="height:70%"></b><b style="height:50%"></b><b style="height:88%"></b><b style="height:30%"></b><b style="height:62%"></b><b style="height:30%"></b><b style="height:62%"></b><b style="height:44%"></b><b style="height:86%"></b><b style="height:58%"></b><b style="height:30%"></b><b style="height:70%"></b><b style="height:92%"></b><b style="height:40%"></b><b style="height:60%"></b><b style="height:84%"></b><b style="height:36%"></b><b style="height:52%"></b><b style="height:74%"></b><b style="height:28%"></b><b style="height:48%"></b><b style="height:66%"></b><b style="height:34%"></b><b style="height:56%"></b><b style="height:80%"></b><b style="height:42%"></b><b style="height:64%"></b><b style="height:90%"></b></div>
+      <div class="fade" style="left:0;width:22%;border-radius:14px 0 0 14px"></div><div class="fade" style="left:62%;right:0;border-radius:0 14px 14px 0"></div>
+      <div class="keepbox"></div><div class="tag">This part will be kept</div>
+      <div class="handle" style="left:22%"><i data-i="scissors"></i></div><div class="handle" style="left:62%"><i data-i="scissors"></i></div></div>
+      <div class="ruler"><span>0:00</span><span>0:40</span><span>1:20</span><span>2:00</span><span>2:40</span><span>3:20</span></div></div>
+    <div class="sentence">Keep from <span class="t">0:44</span> to <span class="t">2:04</span><span style="color:var(--muted)">(1 min 20 sec)</span><span class="ctl"><span class="link">Start here</span><span class="link">End here</span></span></div>
+    <div class="actions"><div class="btn"><i data-i="play"></i>Play result</div><div class="btn dim"><i data-i="undo"></i>Undo</div></div>
+  </div>
+  <div class="card side"><div class="lbl">Your new file</div><div class="len">1 min 20 sec</div><div class="was">was 3 min 20 sec</div><div class="hr"></div>
+    <p class="note" style="margin-top:0">Press Play result to hear the new file before you save</p><div class="fill"></div>
+    <div class="btn primary big save"><i data-i="check"></i>Save</div>
+    <div class="opts"><div class="r">Save as <span class="sel">MP3 audio <i data-i="chevron"></i></span></div><div class="r"><span class="box"></span>Make file smaller</div></div></div>
+  </div></div>
+<script src="icons.js"></script></body></html>
