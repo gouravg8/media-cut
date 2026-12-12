@@ -30,11 +30,14 @@ Design and UI skills for Claude Code are pinned in `skills-lock.json`. Restore t
 npx skills install
 ```
 
+The [unslop](https://github.com/heydamir/unslop) plugin is declared in `.claude/settings.json`, so Claude Code offers to install it when you trust the folder. To install it by hand: `/plugin marketplace add heydamir/unslop`, then `/plugin install unslop@heydamir`.
+
 ## Docs
 
 - [Product requirements](docs/PRD.md)
 - [Build plan](docs/BUILD_PLAN.md)
 - [UI mockups](docs/mockups/overview.png)
+- [Design v3 proposal](docs/DESIGN.md) and its [unslop audit](docs/UNSLOP.md)
 
 ## Limits
 

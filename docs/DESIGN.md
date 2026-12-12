@@ -2,6 +2,7 @@
 
 > Status: **Proposal, awaiting approval.** Mockups: [`mockups/v3/overview.png`](./mockups/v3/overview.png)
 > Made with the `frontend-design` skill. The app-relevant rules from `design-taste-frontend` are included; `shadcn/ui` is used for the components.
+> Reviewed with the `unslop` plugin: see [UNSLOP.md](./UNSLOP.md) for the audit and the changes it makes to this proposal.
 
 ## Brief (unchanged)
 - **Subject:** a small, private tool for cutting and joining your own audio and video.
