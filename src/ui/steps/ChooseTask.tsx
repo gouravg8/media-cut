@@ -1,5 +1,10 @@
-import { ArrowRight, Link2, RefreshCw, Scissors, Trash2, TriangleAlert } from 'lucide-react';
+import { ArrowRight, History, Link2, RefreshCw, Scissors, Trash2, TriangleAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { forget, loadSaved, type SavedEdit } from '../../model/autosave';
 import { useStore, type Task } from '../../model/store';
+import { FORMATS } from '../../engine/formats';
+import { formatClock } from '../../lib/time';
+import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { FileCard } from '../components/FileCard';
 
@@ -16,8 +21,17 @@ export function ChooseTask() {
   const src = useStore((s) => s.sources[0]);
   const chooseTask = useStore((s) => s.chooseTask);
   const startOver = useStore((s) => s.startOver);
+  const resume = useStore((s) => s.resume);
+  const [saved, setSaved] = useState<SavedEdit | null>(null);
+  const ready = !!src?.info && !src.error;
+
+  // Offer to continue if this exact file was edited before.
+  useEffect(() => {
+    setSaved(null);
+    if (src && ready) loadSaved(src.file).then((x) => setSaved(x ?? null));
+  }, [src?.id, ready]);
+
   if (!src) return null;
-  const ready = !!src.info && !src.error;
 
   return (
     <div className="w-full max-w-[1000px] mx-auto px-6 py-9">
@@ -33,6 +47,22 @@ export function ChooseTask() {
         <p className="mt-4 flex items-center gap-2 text-amber font-medium">
           <TriangleAlert className="size-5" /> This is a very big file. Saving may fail in the browser. Files under 2 GB work best.
         </p>
+      )}
+
+      {saved && (
+        <Card className="mt-5 p-5 flex flex-wrap items-center gap-4 border-primary/40 bg-primary-soft">
+          <span className="size-12 rounded-xl bg-card text-primary grid place-items-center shrink-0">
+            <History className="size-6" />
+          </span>
+          <div className="min-w-0">
+            <div className="font-bold text-lg">Welcome back! You were editing this file.</div>
+            <div className="text-muted">{describeSaved(saved)}</div>
+          </div>
+          <div className="ml-auto flex gap-2.5">
+            <Button onClick={() => { forget(src.file); setSaved(null); }}>Start fresh</Button>
+            <Button variant="primary" onClick={() => resume(saved)}>Continue</Button>
+          </div>
+        </Card>
       )}
 
       <h2 className="mt-8 text-[30px] font-bold tracking-tight">What do you want to do?</h2>
@@ -60,4 +90,10 @@ export function ChooseTask() {
       </div>
     </div>
   );
+}
+
+function describeSaved(s: SavedEdit): string {
+  if (s.task === 'keep' && s.keep) return `Keep only a part · keeping ${formatClock(s.keep.start)} – ${formatClock(s.keep.end)}`;
+  if (s.task === 'remove') return `Remove a part · ${s.removed.length} part${s.removed.length === 1 ? '' : 's'} removed`;
+  return `Change file type · to ${FORMATS[s.format].label}`;
 }

@@ -68,6 +68,7 @@ interface Actions {
   setProgress(p: number): void;
   setSaveError(msg: string | null): void;
   setResult(r: SaveResult | null): void;
+  resume(saved: { task: Task; keep: Range | null; removed: Range[]; format: FormatId; smaller: boolean }): void;
   startOver(): void;
 }
 
@@ -213,6 +214,10 @@ export const useStore = create<State & Actions>((set, get) => {
     },
     setResult(result) {
       set({ result });
+    },
+
+    resume(saved) {
+      set({ ...saved, step: 'edit', active: 0, history: [], saveError: null });
     },
 
     startOver() {
