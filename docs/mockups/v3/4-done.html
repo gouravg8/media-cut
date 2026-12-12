@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  .main { display: grid; place-items: center; }
+  .card { width: 640px; padding: 40px; }
+  .spliced { padding: 34px 28px; display: flex; justify-content: center; }
+  .spliced .row { position: relative; display: flex; }
+  .spliced .film { padding: 12px 0; }
+  .spliced .frames { height: 54px; width: 230px; }
+  .tape { position: absolute; left: calc(50% - 18px); top: -10px; bottom: -10px; width: 36px; background: rgba(255,201,60,.9); border-radius: 2px; transform: rotate(4deg); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+  h1 { font-size: 40px; margin-top: 28px; }
+  .where { color: var(--graphite); font-size: 19px; margin-top: 6px; }
+  .where b { color: var(--ink); }
+  .meta { margin-top: 4px; color: var(--graphite); }
+  .row2 { display: flex; gap: 14px; margin-top: 28px; }
+  .links { display: flex; gap: 24px; margin-top: 22px; font-weight: 700; }
+  .links span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--tape); text-decoration-thickness: 3px; }
+  .orig { margin-top: 22px; color: var(--graphite); display: flex; gap: 8px; align-items: center; font-size: 16px; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>Local Media Alter</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step-line"></div><div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step-line"></div><div class="step done"><div class="n"><i data-i="check"></i></div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="panel card">
+    <div class="mat spliced">
+      <div class="row">
+        <div class="film"><div class="frames"><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div><div class="scene dusk"></div></div></div>
+        <div class="film"><div class="frames"><div class="scene sea"></div><div class="scene sea"></div><div class="scene"></div><div class="scene"></div></div></div>
+        <div class="tape"></div>
+      </div>
+    </div>
+    <h1>Saved</h1>
+    <p class="where"><b>holiday-trip-edited.mp4</b> is in your Downloads folder.</p>
+    <p class="meta">3 min 42 sec, 46 MB</p>
+    <div class="row2">
+      <div class="btn primary big"><i data-i="folder"></i>Open file</div>
+      <div class="btn big">Edit another file</div>
+    </div>
+    <div class="links"><span>Download again</span><span>Change something</span></div>
+    <p class="orig"><i data-i="lock"></i>Your original file was not changed.</p>
+  </div>
+</div>
+<script src="icons.js"></script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  .drop { margin-top: 32px; height: 540px; display: flex; flex-direction: column; justify-content: center; padding: 0 72px; }
+  .drop h2 { font-size: 34px; color: #fff; }
+  .drop p { color: var(--mat-ink); font-size: 19px; margin-top: 6px; }
+  .drop .btn { margin-top: 28px; align-self: flex-start; }
+  .types { margin-top: 26px; color: var(--mat-ink); font-size: 16px; }
+  .ruler { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: space-between; padding: 0 22px; color: var(--mat-ink); font: 13px "AHM"; opacity: .8; }
+  .ghost { position: absolute; right: 72px; top: 50%; transform: translateY(-50%) rotate(-4deg); width: 420px; }
+  .tape-bit { position: absolute; width: 54px; height: 26px; background: rgba(255,201,60,.88); top: -10px; left: 46%; transform: rotate(6deg); border-radius: 2px; }
+  .promises { display: flex; gap: 36px; margin-top: 26px; color: var(--graphite); font-size: 17px; }
+  .promises span { display: inline-flex; align-items: center; gap: 9px; }
+  .promises svg { color: var(--ink); }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>Local Media Alter</div>
+  <div class="steps"><div class="step active"><div class="n">1</div>Pick a file</div><div class="step-line"></div><div class="step"><div class="n">2</div>Choose what to do</div><div class="step-line"></div><div class="step"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <h1>Cut, join or convert your audio and video</h1>
+  <p class="lede">Open a file, choose what to change and save a new copy. It all happens on this computer, even offline.</p>
+  <div class="mat drop">
+    <h2>Drop a file on the mat</h2>
+    <p>Or choose one from your computer.</p>
+    <div class="btn primary big"><i data-i="folder"></i>Choose a file</div>
+    <div class="types">Works with MP4, MOV, MP3, WAV, M4A, WebM and most other audio and video files.</div>
+    <div class="ghost">
+      <div class="film"><div class="frames"><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div><div class="scene dusk"></div><div class="scene sea"></div><div class="scene sea"></div></div></div>
+      <div class="tape-bit"></div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  .main { padding-top: 22px; }
+  .top { display: flex; align-items: center; gap: 14px; }
+  .back { width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--paper); display: grid; place-items: center; font-size: 20px; }
+  .top h1 { font-size: 30px; }
+  .top p { margin-left: auto; color: var(--graphite); }
+  .work { display: grid; grid-template-columns: 1fr 320px; gap: 20px; margin-top: 16px; }
+  .preview { height: 340px; border-radius: 14px; position: relative; display: grid; place-items: center; }
+  .play { width: 80px; height: 80px; border-radius: 50%; background: var(--tape); color: var(--ink); display: grid; place-items: center; font-size: 32px; padding-left: 5px; box-shadow: 0 3px 0 var(--ink); border: 1.5px solid var(--ink); }
+  .clock { position: absolute; left: 14px; bottom: 12px; background: rgba(29,42,54,.85); color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 15px; }
+  .bench { margin-top: 16px; padding: 44px 22px 34px; }
+  .strip { position: relative; }
+  .frames div { border-radius: 2px; }
+  .cut { position: absolute; top: -14px; bottom: -14px; left: 32%; width: 11.2%; }
+  .cut .zone { position: absolute; inset: 14px 0; border-radius: 3px; }
+  .cut .line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #fff; }
+  .cut .line.l { left: 0; } .cut .line.r { right: 0; }
+  .cut .tag { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: var(--pencil); color: #fff; font-weight: 700; font-size: 15px; padding: 3px 10px; border-radius: 6px; }
+  .handle { position: absolute; top: 50%; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 4px solid var(--pencil); transform: translate(-50%,-50%); display: grid; place-items: center; color: var(--pencil); font-size: 13px; }
+  .head { position: absolute; top: -20px; bottom: -20px; left: 21%; width: 2px; background: var(--tape); }
+  .head::before { content: ""; position: absolute; top: -4px; left: -6px; border: 7px solid transparent; border-top: 9px solid var(--tape); }
+  .ruler { position: absolute; left: 22px; right: 22px; bottom: 8px; display: flex; justify-content: space-between; color: var(--mat-ink); font-size: 13px; }
+  .sentence { margin-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 18px; }
+  .t { padding: 4px 10px; border-radius: 8px; background: #F8DCD6; color: #9C2A1B; font-weight: 700; }
+  .sentence .ctl { margin-left: auto; display: flex; gap: 16px; color: var(--ink); font-weight: 700; font-size: 16px; }
+  .sentence .ctl span { display: inline-flex; gap: 6px; align-items: center; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--tape); text-decoration-thickness: 3px; }
+  .actions { display: flex; gap: 12px; margin-top: 16px; }
+  .side { padding: 24px; display: flex; flex-direction: column; }
+  .side .lbl { color: var(--graphite); font-weight: 700; }
+  .side .len { font-size: 40px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin-top: 4px; }
+  .side .was { color: var(--graphite); }
+  .hr { height: 1px; background: var(--rule); margin: 18px 0 14px; }
+  .item { display: flex; align-items: center; gap: 10px; }
+  .item .sw { width: 14px; height: 14px; border-radius: 3px; background: var(--pencil); }
+  .item .x { margin-left: auto; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--graphite); }
+  .note { margin-top: 18px; color: var(--graphite); font-size: 16px; }
+  .note b { color: var(--ink); }
+  .fill { flex: 1; }
+  .save { justify-content: center; width: 100%; }
+  .opts { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; color: var(--graphite); font-size: 16px; }
+  .opts .r { display: flex; align-items: center; gap: 10px; }
+  .sel { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1.5px solid var(--rule); border-radius: 10px; color: var(--ink); font-weight: 700; background: var(--paper); }
+  .box { width: 24px; height: 24px; border: 2px solid var(--graphite); border-radius: 6px; background: var(--paper); }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>Local Media Alter</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step-line"></div><div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step-line"></div><div class="step active"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="top"><div class="back"><i data-i="back"></i></div><h1>Remove a part</h1><p>Drag the red marks over the part you don't want.</p></div>
+  <div class="work">
+    <div>
+      <div class="preview scene"><div class="play"><i data-i="play"></i></div><div class="clock mono">0:53 / 4:10</div></div>
+      <div class="mat bench">
+        <div class="strip">
+          <div class="film"><div class="frames">
+            <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div><div class="scene dusk"></div><div class="scene dusk"></div><div class="scene sea"></div><div class="scene sea"></div><div class="scene sea"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+          </div></div>
+          <div class="head"></div>
+          <div class="cut"><div class="zone pencil"></div><div class="line l"></div><div class="line r"></div><div class="tag">This part will be removed</div></div>
+          <div class="handle" style="left:32%"><i data-i="scissors"></i></div><div class="handle" style="left:43.2%"><i data-i="scissors"></i></div>
+        </div>
+        <div class="ruler mono"><span>0:00</span><span>0:50</span><span>1:40</span><span>2:30</span><span>3:20</span><span>4:10</span></div>
+      </div>
+      <div class="sentence">Remove from <span class="t mono">1:20</span> to <span class="t mono">1:48</span><span style="color:var(--graphite)">(28 seconds)</span>
+        <span class="ctl"><span>Start here</span><span>End here</span></span></div>
+      <div class="actions">
+        <div class="btn"><i data-i="play"></i>Play result</div>
+        <div class="btn dim"><i data-i="undo"></i>Undo</div>
+        <div class="btn"><i data-i="plus"></i>Remove another part</div>
+      </div>
+    </div>
+    <div class="panel side">
+      <div class="lbl">Your new file</div>
+      <div class="len">3 min 42 sec</div>
+      <div class="was">was 4 min 10 sec</div>
+      <div class="hr"></div>
+      <div class="item"><span class="sw"></span><span class="mono">1:20 – 1:48</span> removed<span class="x"><i data-i="trash"></i></span></div>
+      <p class="note">Press <b>Play result</b> to watch the new video before you save. <b>Undo</b> takes back any change.</p>
+      <div class="fill"></div>
+      <div class="btn primary big save"><i data-i="check"></i>Save</div>
+      <div class="opts">
+        <div class="r">Save as <span class="sel">MP4 video <i data-i="chevron"></i></span></div>
+        <div class="r"><span class="box"></span>Make file smaller</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script></body></html>

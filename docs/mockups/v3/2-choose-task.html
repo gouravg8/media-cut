@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  .file { display: flex; align-items: center; gap: 18px; padding: 14px 18px; }
+  .file .thumb { width: 104px; height: 60px; border-radius: 8px; }
+  .file b { font-size: 19px; display: block; }
+  .file span { color: var(--graphite); font-size: 16px; }
+  .file .change { margin-left: auto; }
+  .q { margin-top: 30px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+  .task { padding: 22px 24px; display: grid; grid-template-columns: 1fr 250px; gap: 24px; align-items: center; min-height: 168px; }
+  .task h3 { font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
+  .task p { color: var(--graphite); margin-top: 4px; }
+  .task.hover { border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+  /* mini diagrams */
+  .dia { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 0; position: relative; }
+  .mini { display: flex; gap: 2px; padding: 5px 3px; background: var(--ink); border-radius: 3px; }
+  .mini i { width: 22px; height: 22px; border-radius: 2px; background: #CFE3D7; display: block; }
+  .mini i.b { background: #F6C9A8; }
+  .mini i.x { background: repeating-linear-gradient(135deg, #D8432F 0 4px, #F08B7D 4px 8px); }
+  .mini i.g { background: #5A6670; opacity: .55; }
+  .keepbox { outline: 3px solid var(--tape); outline-offset: 1px; border-radius: 2px; display: flex; gap: 2px; }
+  .seam { position: absolute; width: 14px; height: 40px; background: rgba(255,201,60,.92); top: -4px; border-radius: 2px; transform: rotate(4deg); }
+  .arrow { color: var(--graphite); font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .wave { display: flex; align-items: center; gap: 3px; height: 32px; padding: 0 8px; background: var(--ink); border-radius: 3px; }
+  .wave b { width: 4px; background: #CFE3D7; border-radius: 2px; }
+  .gap { width: 14px; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>Local Media Alter</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step-line"></div><div class="step active"><div class="n">2</div>Choose what to do</div><div class="step-line"></div><div class="step"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="panel file">
+    <div class="thumb scene"></div>
+    <div><b>holiday-trip.mp4</b><span>Video, 4 min 10 sec, 52 MB</span></div>
+    <div class="btn quiet change">Pick a different file</div>
+  </div>
+  <h2 class="q">What do you want to do?</h2>
+  <div class="grid">
+    <div class="panel task">
+      <div><h3>Keep only a part</h3><p>Cut off the beginning or the end, for example to keep the best 30 seconds.</p></div>
+      <div class="dia">
+        <div class="row"><div class="mini"><i class="g"></i><i class="g"></i><span class="keepbox"><i></i><i></i><i></i><i></i></span><i class="g"></i><i class="g"></i></div></div>
+        <div class="row" style="padding-left:52px"><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+    <div class="panel task hover">
+      <div><h3>Remove a part</h3><p>Take out a section from the middle, like a mistake or a boring bit.</p></div>
+      <div class="dia">
+        <div class="row"><div class="mini"><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></div></div>
+        <div class="row"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="seam" style="left:76px"></div></div>
+      </div>
+    </div>
+    <div class="panel task">
+      <div><h3>Join files</h3><p>Put two or more files together so they play one after another.</p></div>
+      <div class="dia">
+        <div class="row"><div class="mini"><i></i><i></i><i></i></div><div class="gap"></div><div class="mini"><i class="b"></i><i class="b"></i><i class="b"></i></div></div>
+        <div class="row"><div class="mini"><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i></div><div class="seam" style="left:76px"></div></div>
+      </div>
+    </div>
+    <div class="panel task">
+      <div><h3>Change file type</h3><p>Save it as MP3, MP4 or another type, for example a video's sound as a song.</p></div>
+      <div class="dia">
+        <div class="row"><div class="mini"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="row"><div class="wave"><b style="height:10px"></b><b style="height:22px"></b><b style="height:14px"></b><b style="height:26px"></b><b style="height:18px"></b><b style="height:8px"></b><b style="height:20px"></b><b style="height:24px"></b><b style="height:12px"></b><b style="height:18px"></b><b style="height:26px"></b><b style="height:10px"></b><b style="height:16px"></b><b style="height:22px"></b><b style="height:9px"></b><b style="height:15px"></b></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script></body></html>

@@ -1,0 +1,63 @@
+/* v3 "cutting mat" mockup styles — tokens from docs/DESIGN.md */
+@font-face { font-family: "AHN"; src: url("../../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "AHM"; src: url("../../../node_modules/@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+:root {
+  --table: #ECEEE9; --paper: #FFFFFF; --ink: #1D2A36; --graphite: #5B6672; --rule: #D5DAD2;
+  --mat: #24493B; --mat-grid: #2F5D4B; --mat-ink: #9DBBAA;
+  --tape: #FFC93C; --tape-deep: #E0A800; --pencil: #D8432F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1440px; height: 900px; overflow: hidden; }
+body { font-family: "AHN", sans-serif; background: var(--table); color: var(--ink); font-size: 17px; line-height: 1.5; display: flex; flex-direction: column; }
+svg.i { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mono { font-family: "AHM", monospace; font-variant-numeric: tabular-nums; }
+
+/* header */
+.header { height: 72px; padding: 0 140px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); background: var(--table); }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; width: 300px; }
+.logo { width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: var(--tape); display: grid; place-items: center; font-size: 19px; }
+.steps { display: flex; align-items: center; gap: 12px; color: var(--graphite); font-size: 16px; }
+.step { display: flex; align-items: center; gap: 9px; }
+.step .n { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--rule); display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--paper); }
+.step.active { color: var(--ink); font-weight: 700; }
+.step.active .n { background: var(--ink); border-color: var(--ink); color: #fff; }
+.step.done .n { background: var(--tape); border-color: var(--tape); color: var(--ink); }
+.step-line { width: 36px; height: 2px; background: var(--rule); }
+.safe { width: 300px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; color: var(--graphite); font-size: 15px; }
+
+.main { flex: 1; padding: 36px 140px; }
+h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.015em; }
+.lede { color: var(--graphite); font-size: 21px; margin-top: 10px; max-width: 62ch; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; }
+
+/* buttons: physical keys */
+.btn { height: 52px; padding: 0 24px; border-radius: 10px; font: 700 18px "AHN"; display: inline-flex; align-items: center; gap: 10px;
+       border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.btn.primary { background: var(--tape); }
+.btn.big { height: 60px; padding: 0 32px; font-size: 20px; }
+.btn.quiet { border-color: var(--rule); box-shadow: 0 3px 0 var(--rule); }
+.btn.dim { opacity: .45; }
+
+/* the cutting mat */
+.mat { background-color: var(--mat); border-radius: 14px; position: relative; color: #fff;
+  background-image:
+    linear-gradient(var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px; }
+
+/* film strip */
+.film { position: relative; background: #0F1A14; border-radius: 4px; padding: 14px 0; }
+.film::before, .film::after { content: ""; position: absolute; left: 6px; right: 6px; height: 7px;
+  background: repeating-linear-gradient(90deg, #E8ECE6 0 9px, transparent 9px 20px); border-radius: 2px; opacity: .85; }
+.film::before { top: 4px; } .film::after { bottom: 4px; }
+.frames { display: flex; gap: 3px; padding: 0 3px; height: 64px; }
+.frames div { flex: 1; border-radius: 2px; }
+
+/* fake picture */
+.scene { background: radial-gradient(circle at 72% 30%, #FFE8A3 0 7%, transparent 7.5%), radial-gradient(ellipse 60% 30% at 25% 100%, #2F855A 0 60%, transparent 61%), radial-gradient(ellipse 70% 38% at 80% 105%, #38A169 0 60%, transparent 61%), linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 55%, #FDE68A 100%); }
+.scene.dusk { background: radial-gradient(circle at 30% 35%, #FFD08A 0 6%, transparent 6.5%), radial-gradient(ellipse 60% 30% at 70% 100%, #1E3A5F 0 60%, transparent 61%), linear-gradient(180deg, #F9A8D4 0%, #FDBA74 60%, #FCD34D 100%); }
+.scene.sea { background: radial-gradient(circle at 50% 40%, #FFF7D6 0 6%, transparent 6.5%), linear-gradient(180deg, #93C5FD 0%, #BFDBFE 50%, #0EA5E9 51%, #0369A1 100%); }
+.pencil { background: repeating-linear-gradient(135deg, rgba(216,67,47,.92) 0 6px, rgba(216,67,47,.6) 6px 12px); }
