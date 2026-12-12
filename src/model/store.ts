@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { MediaInfo } from '../engine/probe';
-import { defaultFormatFor, type FormatId } from '../engine/formats';
+import { defaultFormatFor, formatsFor, type FormatId } from '../engine/formats';
 import {
   clampRange, defaultKeepRange, defaultRemoveRange, keptFromRemoved, suggestNextRemoveRange, type Range,
 } from './edits';
@@ -130,6 +130,7 @@ export const useStore = create<State & Actions>((set, get) => {
         step: 'edit',
         keep: task === 'keep' ? defaultKeepRange(d) : null,
         removed: task === 'remove' ? [defaultRemoveRange(d)] : [],
+        format: task === 'change' ? suggestConversion(get().sources[0]) : get().format,
         active: 0,
         history: [],
         saveError: null,
@@ -222,6 +223,25 @@ export const useStore = create<State & Actions>((set, get) => {
     },
   };
 });
+
+/** For "Change file type", preselect the most likely wish: video → MP4 (or MP3 if it already is MP4), audio → MP3. */
+function suggestConversion(src: Source | undefined): FormatId {
+  if (!src?.info) return 'mp4';
+  const current = defaultFormatFor(src.file.name, src.info.hasVideo);
+  if (src.info.hasVideo) return current === 'mp4' ? 'mp3' : 'mp4';
+  return current === 'mp3' ? 'wav' : 'mp3';
+}
+
+/** Files in the order they will be joined (skips files that were taken out). */
+export function orderedSources(s: Pick<State, 'order' | 'sources'>): Source[] {
+  return s.order.map((id) => s.sources.find((x) => x.id === id)).filter((x): x is Source => !!x);
+}
+
+/** Make sure the chosen output type still fits the files (e.g. a video was added to an audio join). */
+export function fixFormat(hasVideo: boolean) {
+  const { format, sources, setFormat } = useStore.getState();
+  if (!formatsFor(hasVideo).includes(format)) setFormat(defaultFormatFor(sources[0]?.file.name ?? '', hasVideo));
+}
 
 /** Segments that will be saved for the main file in the keep/remove tasks. */
 export function keptSegments(s: Pick<State, 'task' | 'keep' | 'removed'>, duration: number): Range[] {

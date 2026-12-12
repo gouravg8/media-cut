@@ -5,6 +5,8 @@ import { Header } from './Header';
 import { ChooseTask } from './steps/ChooseTask';
 import { PickFile } from './steps/PickFile';
 import { PartEditor } from './tasks/PartEditor';
+import { JoinFiles } from './tasks/JoinFiles';
+import { ChangeType } from './tasks/ChangeType';
 import { Done } from './steps/Done';
 import { Saving } from './steps/Saving';
 import { startSave } from './save';
@@ -25,6 +27,8 @@ export function App() {
         {step === 'pick' && <PickFile />}
         {step === 'task' && <ChooseTask />}
         {step === 'edit' && (task === 'keep' || task === 'remove') && <PartEditor onSave={startSave} />}
+        {step === 'edit' && task === 'join' && <JoinFiles onSave={startSave} />}
+        {step === 'edit' && task === 'change' && <ChangeType onSave={startSave} />}
         {step === 'saving' && <Saving />}
         {step === 'done' && <Done />}
       </main>
