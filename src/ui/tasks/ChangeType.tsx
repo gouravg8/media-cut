@@ -3,7 +3,7 @@ import { AUDIO_FORMATS, FORMATS, VIDEO_FORMATS, defaultFormatFor, type FormatId 
 import { useStore } from '../../model/store';
 import { Card } from '../components/Card';
 import { FileCard } from '../components/FileCard';
-import { SaveCard } from '../components/SaveCard';
+import { SaveCard, SummaryRow } from '../components/SaveCard';
 import { TaskHeader } from './TaskHeader';
 
 export function ChangeType({ onSave }: { onSave(): void }) {
@@ -16,10 +16,10 @@ export function ChangeType({ onSave }: { onSave(): void }) {
   const same = format === current;
 
   return (
-    <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-32 lg:pb-8">
+    <div className="page pt-4 sm:pt-6 pb-32 lg:pb-8">
       <TaskHeader title="Change file type" tip="Pick the type you need" />
 
-      <div className="grid lg:grid-cols-[1fr_330px] gap-5 mt-4">
+      <div className="grid lg:grid-cols-[1fr_320px] gap-6 mt-4">
         <div className="min-w-0">
           <Card><FileCard src={src} /></Card>
 
@@ -40,18 +40,16 @@ export function ChangeType({ onSave }: { onSave(): void }) {
           hideFormat
           tip={
             same ? (
-              <>This is already {article(format)} <b>{FORMATS[format].label}</b>. Tick <b>Make file smaller</b> to shrink it.</>
+              <>This is already {article(format)} <b className="font-semibold text-ink">{FORMATS[format].label}</b>. Tick <b className="font-semibold text-ink">Make file smaller</b> to shrink it.</>
             ) : hasVideo && FORMATS[format].kind === 'video' && duration > 120 ? (
               <>Changing a long video can take a few minutes. You can keep using your computer meanwhile.</>
             ) : (
-              <>Your original file stays as it is. You get a new copy as <b>{FORMATS[format].label}</b>.</>
+              <>Your original file stays as it is. You get a new copy as <b className="font-semibold text-ink">{FORMATS[format].label}</b>.</>
             )
           }
         >
-          <div className="text-[15px] text-muted font-medium">New type</div>
-          <div className="flex items-center gap-2.5 font-semibold">
-            <span className="size-3 rounded-[4px] bg-primary" /> {FORMATS[format].label}
-          </div>
+          <div className="text-meta text-muted">New type</div>
+          <SummaryRow swatch="bg-ink" text={FORMATS[format].label} />
         </SaveCard>
       </div>
     </div>
@@ -62,8 +60,8 @@ const article = (f: FormatId) => (/^[aeiou]/i.test(FORMATS[f].label) || f === 'm
 
 function Group({ title, Icon, children }: { title: string; Icon: typeof Film; children: React.ReactNode }) {
   return (
-    <section className="mt-5 sm:mt-6">
-      <h2 className="flex items-center gap-2 text-lg font-bold"><Icon className="size-5 text-muted" /> {title}</h2>
+    <section className="mt-6">
+      <h2 className="flex items-center gap-2 text-lead font-semibold"><Icon className="text-muted" /> {title}</h2>
       <div className="grid sm:grid-cols-2 gap-3 mt-3" role="radiogroup" aria-label={title}>{children}</div>
     </section>
   );
@@ -76,16 +74,16 @@ function Choice({ id, selected, current, onPick }: { id: FormatId; selected: boo
       role="radio"
       aria-checked={selected}
       onClick={() => onPick(id)}
-      className={`text-left bg-card rounded-[var(--radius-card)] border p-4 flex items-center gap-3.5 cursor-pointer transition ${
-        selected ? 'border-primary ring-1 ring-primary shadow-[0_8px_24px_rgba(79,70,229,.15)]' : 'border-line hover:border-faint'
+      className={`text-left bg-card rounded-xl border p-4 flex items-center gap-4 cursor-pointer transition-[border-color,box-shadow] ${
+        selected ? 'border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]' : 'border-line hover:border-line-strong hover:bg-raised'
       }`}
     >
-      <span className={`size-6 rounded-full border-2 grid place-items-center shrink-0 ${selected ? 'bg-primary border-primary text-white' : 'border-line'}`}>
-        {selected && <Check className="size-3.5" strokeWidth={3.5} />}
+      <span className={`size-6 rounded-full border-2 grid place-items-center shrink-0 ${selected ? 'bg-ink border-ink text-bg' : 'border-line-strong'}`}>
+        {selected && <Check className="size-4" strokeWidth={3} />}
       </span>
       <span className="min-w-0">
-        <span className="block font-bold text-lg">{f.label}</span>
-        <span className="block text-muted text-[15px]">{f.hint}{current ? ' · current type' : ''}</span>
+        <span className="block font-semibold">{f.label}</span>
+        <span className="block text-meta text-muted">{f.hint}{current ? ', current type' : ''}</span>
       </span>
     </button>
   );

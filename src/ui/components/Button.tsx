@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from 'react';
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost';
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
 };
 
 const base =
@@ -18,6 +18,7 @@ const variants = {
 };
 
 const sizes = {
+  sm: 'h-11 px-3 text-body',
   md: 'h-12 px-4 sm:px-5 text-body',
   lg: 'h-14 px-6 sm:px-8 text-lead',
 };

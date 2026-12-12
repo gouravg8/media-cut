@@ -126,12 +126,15 @@ export const useStore = create<State & Actions>((set, get) => {
 
     chooseTask(task) {
       const d = duration();
+      const main = get().sources[0];
+      // A new task starts fresh: the file keeps its own type unless the task is to change it.
+      const own = main?.info ? defaultFormatFor(main.file.name, main.info.hasVideo) : get().format;
       set({
         task,
         step: 'edit',
         keep: task === 'keep' ? defaultKeepRange(d) : null,
         removed: task === 'remove' ? [defaultRemoveRange(d)] : [],
-        format: task === 'change' ? suggestConversion(get().sources[0]) : get().format,
+        format: task === 'change' ? suggestConversion(main) : own,
         active: 0,
         history: [],
         saveError: null,

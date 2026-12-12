@@ -144,3 +144,15 @@
     background: repeating-linear-gradient(135deg, rgb(216 67 47 / 0.75) 0 6px, rgb(216 67 47 / 0.45) 6px 12px);
   }
 }
+
+/* The splice on the Done screen: plays once, 400ms, then the tape is pressed on. */
+@keyframes splice-left { from { transform: translateX(-20px); } }
+@keyframes splice-right { from { transform: translateX(20px); } }
+@keyframes splice-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes splice-tape { from { opacity: 0; transform: translateY(-10px) rotate(3deg) scale(1.15); } to { opacity: 1; transform: rotate(3deg); } }
+@layer components {
+  .splice-from-left { animation: splice-left 400ms var(--ease-craft) both; }
+  .splice-from-right { animation: splice-right 400ms var(--ease-craft) both; }
+  .splice-rise { animation: splice-rise 400ms var(--ease-craft) both; }
+  .splice-tape { transform: rotate(3deg); animation: splice-tape 220ms var(--ease-craft) 380ms both; }
+}

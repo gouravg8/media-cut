@@ -34,7 +34,7 @@ export function TaskDiagram({ task }: { task: Task }) {
   const strip = (cells: string[]) => (
     <div className="flex gap-0.5 p-1 bg-film rounded-sm">
       {cells.map((c, k) => (
-        <i key={k} className={`${cell} ${c === 'a' ? 'bg-frame' : c === 'b' ? 'bg-frame-2' : c === 'x' ? 'pencil bg-remove' : 'bg-frame opacity-25'}`} />
+        <i key={k} className={`${cell} ${c === 'a' ? 'bg-frame' : c === 'b' ? 'bg-frame-2' : c === 'x' ? 'pencil' : 'bg-frame opacity-25'}`} />
       ))}
     </div>
   );
@@ -76,6 +76,51 @@ export function TaskDiagram({ task }: { task: Task }) {
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+export interface Piece {
+  thumbs: string[];
+  peaks: number[] | null;
+}
+
+/**
+ * The Done screen's one moment: the pieces of the new file slide together on the mat
+ * and a piece of tape is pressed over each seam. Shown once; still with reduced motion.
+ */
+export function Splice({ pieces }: { pieces: Piece[] }) {
+  const n = pieces.length;
+  return (
+    <div className="mat rounded-panel px-4 sm:px-8 py-8" aria-hidden>
+      <div className="flex">
+        {pieces.map((p, i) => (
+          <div
+            key={i}
+            className={`relative flex-1 min-w-0 ${n > 1 ? (i === 0 ? 'splice-from-left' : 'splice-from-right') : 'splice-rise'}`}
+          >
+            <PieceStrip piece={p} />
+            {i > 0 && <span className="tape splice-tape absolute -left-3 -top-2 -bottom-2 w-6 z-10" />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PieceStrip({ piece }: { piece: Piece }) {
+  if (piece.thumbs.length) {
+    return (
+      <div className="film py-4 px-0.5">
+        <div className="flex gap-0.5 h-12 sm:h-14">
+          {piece.thumbs.map((t, k) => <img key={k} src={t} alt="" className="flex-1 min-w-0 h-full object-cover rounded-[2px]" />)}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="bg-film rounded-sm px-2 h-20 sm:h-[88px] text-frame">
+      {piece.peaks && <Wave peaks={piece.peaks} className="w-full h-full" />}
     </div>
   );
 }
