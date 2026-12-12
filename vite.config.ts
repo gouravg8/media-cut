@@ -12,11 +12,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Local Media Alter',
-        short_name: 'Media Alter',
+        name: 'MediaCut',
+        short_name: 'MediaCut',
         description: 'Edit your audio or video in seconds. Your file never leaves your computer.',
-        theme_color: '#4F46E5',
-        background_color: '#F6F7FB',
+        theme_color: '#FFF7F1',
+        background_color: '#FFF7F1',
         display: 'standalone',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },

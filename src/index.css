@@ -1,56 +1,63 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: docs/DESIGN.md (v3 "cutting mat") after the unslop pass (docs/UNSLOP.md).
- * Surfaces stay neutral. Colour lives in the mat, the film, the tape and the red pencil.
+ * Design tokens: docs/DESIGN.md (v4 "warm and friendly", mockups in docs/mockups/v4).
+ * Warm white page, white cards, one coral for the main action.
+ * Green always means "kept", pink-red always means "removed".
+ * The one signature detail: a dashed "cut here" line with scissors.
  */
 @theme {
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Fredoka Variable", "Figtree Variable", system-ui, sans-serif;
 
-  /* Neutral ramp, tinted very slightly toward the green of the mat */
-  --color-bg: #ECEEE9;
+  --color-bg: #FFF7F1;
   --color-card: #FFFFFF;
-  --color-raised: #F3F4F0;
-  --color-ink: #1D2A36;
-  --color-muted: #5B6672;
-  --color-faint: #6E7781;
-  --color-line: rgb(29 42 54 / 0.12);
-  --color-line-strong: rgb(29 42 54 / 0.24);
+  --color-raised: #FFEFE4;
+  --color-ink: #2B211C;
+  --color-muted: #75625A;
+  --color-line: #F1DFD2;
+  --color-line-strong: #E3C6B3;
 
-  /* The bench: these are the same in light and dark */
-  --color-mat: #24493B;
-  --color-mat-grid: #2F5D4B;
-  --color-mat-ink: #C9DCD1;
-  --color-film: #14211B;
-  --color-frame: #CFE3D7;
-  --color-frame-2: #F6C9A8;
-  --color-tape: #FFC93C;
-  --color-tape-strong: #F2B600;
-  --color-on-tape: #1D2A36;
-  --color-remove: #D8432F;
+  /* The main action. Text on it is always dark, in light and dark mode. */
+  --color-coral: #FF6A3D;
+  --color-coral-strong: #F25A2B;
+  --color-coral-deep: #D9532B;
+  --color-coral-soft: #FFE3D6;
+  --color-on-coral: #2B211C;
 
-  /* Semantic tints and text-safe shades */
-  --color-tape-soft: #FFF1C7;
-  --color-remove-ink: #B8341F;
-  --color-remove-soft: #F9E1DC;
+  /* Kept and removed. The *-tag colours carry white text and stay the same in dark mode. */
+  --color-keep: #22995F;
+  --color-keep-soft: #DDF3E6;
+  --color-keep-ink: #157347;
+  --color-keep-tag: #157347;
+  --color-remove: #D93666;
+  --color-remove-soft: #FCE1E9;
+  --color-remove-ink: #B3224F;
+  --color-remove-tag: #B3224F;
 
-  /* Type scale (≈1.25), sizes with their line heights on the 4px grid */
+  /* Task picture backgrounds */
+  --color-blue: #5B7FE0;
+  --color-blue-soft: #E2EAFF;
+  --color-sun: #F2B33D;
+  --color-sun-soft: #FFF0C2;
+
+  /* Type scale, sizes with their line heights on the 4px grid */
   --text-meta: 15px;
   --text-meta--line-height: 20px;
   --text-body: 17px;
   --text-body--line-height: 24px;
-  --text-lead: 21px;
+  --text-lead: 20px;
   --text-lead--line-height: 28px;
-  --text-title: 26px;
-  --text-title--line-height: 32px;
-  --text-figure: 34px;
-  --text-figure--line-height: 40px;
-  --text-display: 44px;
-  --text-display--line-height: 48px;
+  --text-title: 30px;
+  --text-title--line-height: 36px;
+  --text-figure: 40px;
+  --text-figure--line-height: 44px;
+  --text-display: 50px;
+  --text-display--line-height: 56px;
 
-  --radius-control: 10px;
-  --radius-panel: 16px;
+  --radius-control: 9999px;
+  --radius-tile: 12px;
+  --radius-panel: 24px;
 
   --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 150ms;
@@ -59,17 +66,20 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #141415;
-    --color-card: #19191B;
-    --color-raised: #232325;
-    --color-ink: #EDEDED;
-    --color-muted: #A1A1A6;
-    --color-faint: #85858B;
-    --color-line: rgb(237 237 237 / 0.10);
-    --color-line-strong: rgb(237 237 237 / 0.22);
-    --color-tape-soft: #3A3220;
-    --color-remove-ink: #E5604C;
-    --color-remove-soft: #3A1F1B;
+    --color-bg: #1B1512;
+    --color-card: #251E1A;
+    --color-raised: #312722;
+    --color-ink: #F8EEE7;
+    --color-muted: #BDAA9E;
+    --color-line: rgb(248 238 231 / 0.10);
+    --color-line-strong: rgb(248 238 231 / 0.22);
+    --color-coral-soft: #4A2A1D;
+    --color-keep-soft: #183A29;
+    --color-keep-ink: #63CF95;
+    --color-remove-soft: #45192A;
+    --color-remove-ink: #F27C9F;
+    --color-blue-soft: #232B45;
+    --color-sun-soft: #3D3119;
   }
 }
 
@@ -79,15 +89,16 @@
     @apply bg-bg text-ink font-sans text-body antialiased;
     font-variant-numeric: tabular-nums;
   }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
 
   /* One icon size and stroke everywhere; a utility class can still size a single icon. */
-  svg.lucide { width: 18px; height: 18px; stroke-width: 1.75; flex: none; }
+  svg.lucide { width: 20px; height: 20px; stroke-width: 2; flex: none; }
 
-  /* Focus: 2px ink with 2px of tape around it, visible on paper and on the mat. */
+  /* Focus: 2px ink ring with a soft coral halo, visible on every surface. */
   :focus-visible {
     outline: 2px solid var(--color-ink);
-    outline-offset: 0;
-    box-shadow: 0 0 0 4px var(--color-tape);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgb(255 106 61 / 0.35);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -101,58 +112,33 @@
 
 @layer components {
   /* The page column: header and content share the same left and right edges. */
-  .page { width: 100%; max-width: 1160px; margin-inline: auto; padding-inline: 16px; }
+  .page { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 16px; }
   @media (width >= 40rem) { .page { padding-inline: 24px; } }
 
-  /* The green self-healing cutting mat, with a fine and a coarse grid. */
-  .mat {
-    background-color: var(--color-mat);
-    color: #fff;
-    background-image:
-      linear-gradient(var(--color-mat-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-mat-grid) 1px, transparent 1px),
-      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-    background-position: -1px -1px;
+  /* Display type: Fredoka, for headings and big numbers. */
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+
+  /* "Cut here": the dashed coral line. */
+  .cutline { border: 3px dashed var(--color-coral); }
+
+  /* Pink-red stripes over a part that goes away. */
+  .hatch {
+    background: repeating-linear-gradient(135deg, rgb(217 54 102 / 0.8) 0 7px, rgb(217 54 102 / 0.5) 7px 14px);
   }
 
-  /* A strip of film: sprocket holes along both edges. */
-  .film { position: relative; background: var(--color-film); border-radius: 4px; }
-  .film::before, .film::after {
-    content: "";
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    height: 6px;
-    border-radius: 1px;
-    background: repeating-linear-gradient(90deg, rgb(232 236 230 / 0.85) 0 8px, transparent 8px 20px);
-    pointer-events: none;
-  }
-  .film::before { top: 4px; }
-  .film::after { bottom: 4px; }
-
-  /* Yellow splicing tape: the one signature detail, only ever over a seam. */
-  .tape {
-    background: rgb(255 201 60 / 0.92);
-    border-radius: 2px;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
-  }
-
-  /* Red grease-pencil hatching over a part that goes away. */
-  .pencil {
-    background: repeating-linear-gradient(135deg, rgb(216 67 47 / 0.75) 0 6px, rgb(216 67 47 / 0.45) 6px 12px);
-  }
+  /* A button you can press: a darker edge underneath that sinks when pressed. */
+  .pressable { box-shadow: 0 4px 0 var(--edge, var(--color-coral-deep)); }
+  .pressable:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--edge, var(--color-coral-deep)); }
 }
 
-/* The splice on the Done screen: plays once, 400ms, then the tape is pressed on. */
-@keyframes splice-left { from { transform: translateX(-20px); } }
-@keyframes splice-right { from { transform: translateX(20px); } }
-@keyframes splice-rise { from { opacity: 0; transform: translateY(8px); } }
-@keyframes splice-tape { from { opacity: 0; transform: translateY(-10px) rotate(3deg) scale(1.15); } to { opacity: 1; transform: rotate(3deg); } }
+/* The Done screen: the pieces slide together and the tick pops in. Plays once. */
+@keyframes join-left { from { transform: translateX(-24px) rotate(-3deg); } }
+@keyframes join-right { from { transform: translateX(24px) rotate(3deg); } }
+@keyframes join-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes join-tick { from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @layer components {
-  .splice-from-left { animation: splice-left 400ms var(--ease-craft) both; }
-  .splice-from-right { animation: splice-right 400ms var(--ease-craft) both; }
-  .splice-rise { animation: splice-rise 400ms var(--ease-craft) both; }
-  .splice-tape { transform: rotate(3deg); animation: splice-tape 220ms var(--ease-craft) 380ms both; }
+  .join-from-left { animation: join-left 420ms var(--ease-craft) both; }
+  .join-from-right { animation: join-right 420ms var(--ease-craft) both; }
+  .join-rise { animation: join-rise 420ms var(--ease-craft) both; }
+  .join-tick { transform: translate(-50%, -50%); animation: join-tick 260ms var(--ease-craft) 380ms both; }
 }
