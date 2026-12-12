@@ -101,16 +101,20 @@ export function run(req: RunRequest): Promise<Uint8Array> {
       const plan = req.plan(paths, WORK);
       const outputPath = plan.commands.at(-1)!.at(-1)!;
       let step = 0;
-      // Weight progress: in copy mode the parts are quick and the join is quicker still.
+      const report = (seconds: number) => {
+        if (plan.outputDuration <= 0 || !Number.isFinite(seconds)) return;
+        const within = Math.min(1, Math.max(0, seconds) / plan.outputDuration);
+        req.onProgress?.(Math.min(0.99, (step + within) / plan.commands.length));
+      };
+      // ffmpeg.wasm reports encode position via its own progress event (time in microseconds)…
+      const onProgress = ({ time }: { progress: number; time: number }) => report(time / 1_000_000);
+      // …and some builds also print classic "time=00:00:05.00" stats lines.
       const onLog = ({ message }: { message: string }) => {
         req.onLog?.(message);
         const m = TIME_RE.exec(message);
-        if (m && plan.outputDuration > 0) {
-          const t = Math.max(0, +m[1] * 3600 + +m[2] * 60 + +m[3]);
-          const within = Math.min(1, t / plan.outputDuration);
-          req.onProgress?.(Math.min(0.99, (step + within) / plan.commands.length));
-        }
+        if (m) report(+m[1] * 3600 + +m[2] * 60 + +m[3]);
       };
+      ff.on('progress', onProgress);
       ff.on('log', onLog);
       try {
         for (const file of plan.files) await ff.writeFile(file.path, file.content);
@@ -124,6 +128,7 @@ export function run(req: RunRequest): Promise<Uint8Array> {
         return data;
       } finally {
         ff.off('log', onLog);
+        ff.off('progress', onProgress);
         for (const node of await ff.listDir(WORK).catch(() => [])) {
           if (!node.isDir) await ff.deleteFile(WORK + node.name).catch(() => {});
         }

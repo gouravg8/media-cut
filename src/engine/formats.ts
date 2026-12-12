@@ -20,8 +20,9 @@ export interface OutputFormat {
   lossless?: boolean;
 }
 
+// Browser encoding is single-threaded, so favour speed; "Make file smaller" trades time for size.
 const x264 = (smaller: boolean) => [
-  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', smaller ? '30' : '23', '-pix_fmt', 'yuv420p',
+  '-c:v', 'libx264', '-preset', smaller ? 'veryfast' : 'ultrafast', '-crf', smaller ? '30' : '22', '-pix_fmt', 'yuv420p',
 ];
 const aac = (normal: string, small: string) => (smaller: boolean) => ['-c:a', 'aac', '-b:a', smaller ? small : normal];
 
