@@ -28,8 +28,8 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
   return (
     <>
       <Card className="p-5 sm:p-6 flex flex-col">
-        <h2 className="text-meta text-muted">Your new file</h2>
-        <div className="mt-1 text-figure font-semibold">{formatLength(newLength)}</div>
+        <h2 className="font-sans font-normal tracking-normal text-meta text-muted">Your new file</h2>
+        <div className="mt-1 display text-figure">{formatLength(newLength)}</div>
         {oldLength !== undefined && (
           <div className="text-meta text-muted">
             was <span className="line-through">{formatLength(oldLength)}</span>
@@ -58,7 +58,7 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
                 <select
                   value={format}
                   onChange={(e) => setFormat(e.target.value as typeof format)}
-                  className="appearance-none h-11 pl-3 pr-8 border border-line-strong rounded-control text-ink font-semibold bg-card cursor-pointer hover:bg-raised transition-colors"
+                  className="appearance-none h-11 pl-4 pr-9 border-2 border-line-strong rounded-control text-ink font-semibold bg-card cursor-pointer hover:bg-raised transition-colors"
                 >
                   {formatsFor(hasVideo).map((id) => (
                     <option key={id} value={id}>
@@ -66,12 +66,12 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-ink" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-ink" />
               </span>
             </label>
           )}
           <label className="min-h-11 flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" checked={smaller} onChange={(e) => setSmaller(e.target.checked)} className="size-5 accent-ink cursor-pointer" />
+            <input type="checkbox" checked={smaller} onChange={(e) => setSmaller(e.target.checked)} className="size-5 accent-coral cursor-pointer" />
             Make file smaller
           </label>
         </div>
@@ -83,7 +83,7 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
         <div className="flex items-center gap-3">
           <div className="min-w-0">
             <div className="text-meta text-muted">New file</div>
-            <div className="text-lead font-semibold whitespace-nowrap">{formatLength(newLength)}</div>
+            <div className="display text-lead whitespace-nowrap">{formatLength(newLength)}</div>
           </div>
           <Button variant="primary" className="ml-auto flex-1 max-w-56" disabled={!!problem} onClick={onSave}>
             <Check /> Save
@@ -95,14 +95,14 @@ export function SaveCard({ newLength, oldLength, hasVideo, children, tip, proble
 }
 
 /** One line in the side panel: a colour swatch, what it is, and how long. */
-export function SummaryRow(p: { swatch: string; text: ReactNode; extra?: string; mono?: boolean; active?: boolean; onClick?(): void; action?: ReactNode }) {
+export function SummaryRow(p: { swatch: string; text: ReactNode; extra?: string; active?: boolean; onClick?(): void; action?: ReactNode }) {
   return (
     <div
-      className={`min-h-11 flex items-center gap-3 rounded-control -mx-2 px-2 ${p.active ? 'bg-raised' : ''} ${p.onClick ? 'cursor-pointer' : ''}`}
+      className={`min-h-11 flex items-center gap-3 rounded-xl -mx-2 px-2 ${p.active ? 'bg-raised' : ''} ${p.onClick ? 'cursor-pointer' : ''}`}
       onClick={p.onClick}
     >
-      <span className={`size-3 rounded-[2px] shrink-0 ${p.swatch}`} />
-      <span className={`min-w-0 truncate ${p.mono ? 'font-mono' : ''}`}>{p.text}</span>
+      <span className={`size-3.5 rounded-[4px] shrink-0 ${p.swatch}`} />
+      <span className="min-w-0 truncate">{p.text}</span>
       {p.extra && <span className="ml-auto text-meta text-muted whitespace-nowrap">{p.extra}</span>}
       {p.action}
     </div>

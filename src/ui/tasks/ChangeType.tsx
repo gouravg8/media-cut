@@ -49,7 +49,7 @@ export function ChangeType({ onSave }: { onSave(): void }) {
           }
         >
           <div className="text-meta text-muted">New type</div>
-          <SummaryRow swatch="bg-ink" text={FORMATS[format].label} />
+          <SummaryRow swatch="bg-coral" text={FORMATS[format].label} />
         </SaveCard>
       </div>
     </div>
@@ -61,7 +61,7 @@ const article = (f: FormatId) => (/^[aeiou]/i.test(FORMATS[f].label) || f === 'm
 function Group({ title, Icon, children }: { title: string; Icon: typeof Film; children: React.ReactNode }) {
   return (
     <section className="mt-6">
-      <h2 className="flex items-center gap-2 text-lead font-semibold"><Icon className="text-muted" /> {title}</h2>
+      <h2 className="flex items-center gap-2 text-lead"><Icon className="text-muted" /> {title}</h2>
       <div className="grid sm:grid-cols-2 gap-3 mt-3" role="radiogroup" aria-label={title}>{children}</div>
     </section>
   );
@@ -74,11 +74,11 @@ function Choice({ id, selected, current, onPick }: { id: FormatId; selected: boo
       role="radio"
       aria-checked={selected}
       onClick={() => onPick(id)}
-      className={`text-left bg-card rounded-xl border p-4 flex items-center gap-4 cursor-pointer transition-[border-color,box-shadow] ${
-        selected ? 'border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]' : 'border-line hover:border-line-strong hover:bg-raised'
+      className={`text-left bg-card rounded-[20px] border-2 p-4 flex items-center gap-4 cursor-pointer transition-[border-color,box-shadow] ${
+        selected ? 'border-ink shadow-[0_4px_0_var(--color-ink)]' : 'border-line hover:border-line-strong hover:bg-raised'
       }`}
     >
-      <span className={`size-6 rounded-full border-2 grid place-items-center shrink-0 ${selected ? 'bg-ink border-ink text-bg' : 'border-line-strong'}`}>
+      <span className={`size-6 rounded-full border-2 grid place-items-center shrink-0 ${selected ? 'bg-coral border-coral text-on-coral' : 'border-line-strong'}`}>
         {selected && <Check className="size-4" strokeWidth={3} />}
       </span>
       <span className="min-w-0">

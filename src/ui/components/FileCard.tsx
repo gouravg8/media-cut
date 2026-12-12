@@ -7,17 +7,17 @@ import { Wave } from './RangeBar';
 /** A small picture of the file: a video frame, or its sound wave. */
 export function Thumb({ src, className = '' }: { src: Source; className?: string }) {
   const thumb = src.thumbs[Math.floor(src.thumbs.length / 3)];
-  if (thumb) return <img src={thumb} alt="" className={`object-cover rounded-sm bg-raised ${className}`} />;
+  if (thumb) return <img src={thumb} alt="" className={`object-cover rounded-tile bg-raised ${className}`} />;
   if (src.peaks) {
     return (
-      <div className={`rounded-sm bg-film text-frame px-1 ${className}`}>
+      <div className={`rounded-tile bg-raised text-coral px-1.5 ${className}`}>
         <Wave peaks={src.peaks.filter((_, k) => k % 6 === 0)} className="w-full h-full" />
       </div>
     );
   }
   const Icon = src.info?.hasVideo ? Film : Music;
   return (
-    <div className={`rounded-sm bg-raised text-faint grid place-items-center ${className}`}>
+    <div className={`rounded-tile bg-raised text-muted grid place-items-center ${className}`}>
       <Icon />
     </div>
   );

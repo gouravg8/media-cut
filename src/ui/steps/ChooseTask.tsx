@@ -7,7 +7,7 @@ import { formatClock } from '../../lib/time';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { FileCard } from '../components/FileCard';
-import { TaskDiagram } from '../components/Bench';
+import { TaskDiagram } from '../components/Art';
 
 const TASKS: { id: Task; title: string; text: string }[] = [
   { id: 'keep', title: 'Keep only a part', text: 'Cut off the beginning or the end, for example to keep the best 30 seconds' },
@@ -62,21 +62,22 @@ export function ChooseTask() {
         </Card>
       )}
 
-      <h2 className="mt-8 text-title font-semibold">What do you want to do?</h2>
-      <div className="grid md:grid-cols-2 gap-4 mt-4">
+      <h2 className="mt-8 text-title">What do you want to do?</h2>
+      <div className="grid md:grid-cols-2 gap-5 mt-4">
         {TASKS.map(({ id, title, text }) => (
           <button
             key={id}
             disabled={!ready}
             onClick={() => chooseTask(id)}
-            className="text-left bg-card border border-line rounded-panel p-5 sm:p-6 grid sm:grid-cols-[1fr_auto] items-center gap-x-6 gap-y-4 cursor-pointer
-                       transition-[border-color,box-shadow] hover:border-ink hover:shadow-[inset_0_0_0_1px_var(--color-ink)] disabled:opacity-50 disabled:cursor-wait"
+            className="text-left bg-card border-2 border-line rounded-panel p-3 grid sm:grid-cols-[minmax(0,220px)_1fr] items-center gap-x-6 gap-y-3 cursor-pointer
+                       transition-[border-color,box-shadow,transform] hover:border-ink hover:shadow-[0_4px_0_var(--color-ink)] hover:-translate-y-0.5
+                       active:translate-y-0 active:shadow-none disabled:opacity-50 disabled:cursor-wait disabled:hover:translate-y-0 disabled:hover:shadow-none disabled:hover:border-line"
           >
-            <span className="min-w-0">
-              <span className="block text-lead font-semibold">{title}</span>
+            <TaskDiagram task={id} />
+            <span className="min-w-0 px-2 pb-2 sm:p-0 sm:pr-2">
+              <span className="block display text-[26px] leading-8">{title}</span>
               <span className="block text-muted mt-1">{text}</span>
             </span>
-            <TaskDiagram task={id} />
           </button>
         ))}
       </div>

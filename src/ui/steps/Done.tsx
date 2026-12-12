@@ -3,7 +3,7 @@ import { keptSegments, orderedSources, useStore, type Source } from '../../model
 import { formatLength, formatSize } from '../../lib/time';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
-import { Splice, type Piece } from '../components/Bench';
+import { Joined, type Piece } from '../components/Art';
 import { downloadResult } from '../save';
 
 export function Done() {
@@ -14,9 +14,9 @@ export function Done() {
   return (
     <div className="page py-8 sm:py-16 grid place-items-center">
       <Card className="w-full max-w-xl p-4 sm:p-6">
-        <Splice pieces={piecesFor(s)} />
-        <div className="px-2 pt-6">
-          <h1 className="text-figure font-semibold">Saved</h1>
+        <Joined pieces={piecesFor(s)} />
+        <div className="px-2 sm:px-4 pt-6 pb-2 sm:pb-4">
+          <h1 className="text-figure sm:text-display">Saved</h1>
           <p className="mt-1">
             <span className="font-semibold break-all">{result.name}</span> is in your Downloads folder
           </p>
@@ -41,7 +41,7 @@ export function Done() {
   );
 }
 
-/** What the saved file is made of, as pieces of film (or sound tape) for the splice picture. */
+/** What the saved file is made of, as pieces of frames (or sound wave) for the joined picture. */
 function piecesFor(s: ReturnType<typeof useStore.getState>): Piece[] {
   const sources = orderedSources(s);
   const piece = (src: Source | undefined, from = 0, to = 1, frames = 8): Piece => {

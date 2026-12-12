@@ -44,7 +44,7 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
           <ol className="flex flex-col gap-3">
             {files.map((f, i) => (
               <li key={f.id} className="relative flex items-start sm:items-center gap-3">
-                <span className="mt-4 sm:mt-0 w-5 shrink-0 text-right font-mono text-muted">{i + 1}</span>
+                <span className="mt-4 sm:mt-0 w-5 shrink-0 text-right display text-lead text-muted">{i + 1}</span>
                 <Card className="flex-1 min-w-0">
                   <FileCard src={f}>
                     <IconButton label="Move up" disabled={i === 0} onClick={() => s.moveSource(f.id, -1)}><ArrowUp /></IconButton>
@@ -52,8 +52,8 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
                     <IconButton label="Take out" danger onClick={() => s.dropSource(f.id)}><X /></IconButton>
                   </FileCard>
                 </Card>
-                {/* Tape over the seam between this file and the next one */}
-                {i < files.length - 1 && <span aria-hidden className="tape absolute z-10 left-[60px] sm:left-[72px] -bottom-5 w-12 h-7 -rotate-3" />}
+                {/* A dashed seam joins this file to the next one */}
+                {i < files.length - 1 && <span aria-hidden className="absolute z-10 left-[78px] sm:left-[90px] -bottom-4 h-5 border-l-[3px] border-dashed border-coral" />}
               </li>
             ))}
           </ol>
@@ -84,7 +84,7 @@ export function JoinFiles({ onSave }: { onSave(): void }) {
           {files.map((f, i) => (
             <SummaryRow
               key={f.id}
-              swatch={i % 2 ? 'bg-frame-2' : 'bg-frame'}
+              swatch={i % 2 ? 'bg-blue' : 'bg-coral'}
               text={f.file.name}
               extra={f.info ? formatLength(f.info.duration) : '…'}
             />

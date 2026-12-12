@@ -1,10 +1,11 @@
+import { Check, Film, Music, Scissors } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { Task } from '../../model/store';
 import { Wave } from './RangeBar';
 
 /*
- * Objects from the editing bench: a strip of film, tape and the red pencil.
- * They carry the colour of each screen; everything around them stays quiet.
+ * Small pictures that explain the app: a strip of frames, a sound wave and the
+ * dashed "cut here" line. They carry the colour of each screen; the rest stays quiet.
  */
 
 const SCENES: CSSProperties[] = [
@@ -13,67 +14,73 @@ const SCENES: CSSProperties[] = [
   { background: 'radial-gradient(circle at 50% 38%, #FFF7D6 0 8%, transparent 8.5%), linear-gradient(180deg, #93C5FD 0%, #BFDBFE 50%, #0EA5E9 51%, #0369A1 100%)' },
 ];
 
-/** A loose strip of holiday film with a piece of tape over its splice: the Pick screen's one object. */
-export function LooseFilm({ className = '' }: { className?: string }) {
-  const frames = [0, 0, 1, 1, 2, 2, 0];
+const SAMPLE_PEAKS = [0.3, 0.62, 0.44, 0.86, 0.58, 0.3, 0.7, 0.92, 0.4, 0.6, 0.84, 0.36, 0.52, 0.74, 0.28, 0.48, 0.66, 0.34, 0.56, 0.8, 0.42, 0.64];
+
+/** The Pick screen's picture: a video and a voice note, with a cut line running through both. */
+export function PickArt({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative ${className}`} aria-hidden>
-      <div className="film py-4 px-1 -rotate-3 shadow-[0_12px_24px_rgb(0_0_0/0.3)]">
-        <div className="flex gap-0.5 h-16">
-          {frames.map((f, k) => <div key={k} className="flex-1 rounded-[2px]" style={SCENES[f]} />)}
+    <div className={`relative h-[300px] ${className}`} aria-hidden>
+      <div className="absolute left-0 top-3 w-[74%] -rotate-4 bg-card border border-line rounded-[22px] p-3">
+        <div className="flex gap-1 h-20">
+          {[0, 0, 1, 1, 2].map((f, k) => <div key={k} className="flex-1 rounded-tile" style={SCENES[f]} />)}
         </div>
+        <div className="flex items-center gap-2 pt-2 px-1 text-meta text-muted"><Film className="size-[18px]" /> holiday-trip.mp4</div>
       </div>
-      <div className="tape absolute left-[57%] -top-2 w-6 h-28 rotate-3" />
+      <div className="absolute right-0 bottom-3 w-[64%] rotate-3 bg-raised rounded-[22px] p-3">
+        <div className="h-20 px-2 text-coral"><Wave peaks={SAMPLE_PEAKS} className="w-full h-full" /></div>
+        <div className="flex items-center gap-2 pt-2 px-1 text-meta text-muted"><Music className="size-[18px]" /> voice-note.m4a</div>
+      </div>
+      <div className="absolute left-[66%] -top-2 -bottom-2 border-l-[3px] border-dashed border-coral">
+        <span className="absolute top-1/2 -left-[25px] -translate-y-1/2 rotate-90 size-12 rounded-full bg-card border-2 border-coral text-coral grid place-items-center">
+          <Scissors className="size-6" />
+        </span>
+      </div>
     </div>
   );
 }
 
-/** Tiny strip diagrams that show what each task does to a file. */
-export function TaskDiagram({ task }: { task: Task }) {
-  const cell = 'size-5 rounded-[2px]';
-  const strip = (cells: string[]) => (
-    <div className="flex gap-0.5 p-1 bg-film rounded-sm">
+const TINT: Record<Task, string> = { keep: 'bg-keep-soft', remove: 'bg-remove-soft', join: 'bg-blue-soft', change: 'bg-sun-soft' };
+
+/** Tiny pictures that show what each task does to a file. */
+export function TaskDiagram({ task, className = '' }: { task: Task; className?: string }) {
+  const row = (cells: string[], style?: CSSProperties, cuts: number[] = []) => (
+    <div className="relative flex gap-1 h-7" style={style}>
       {cells.map((c, k) => (
-        <i key={k} className={`${cell} ${c === 'a' ? 'bg-frame' : c === 'b' ? 'bg-frame-2' : c === 'x' ? 'pencil' : 'bg-frame opacity-25'}`} />
+        <i
+          key={k}
+          className={`flex-1 rounded-md ${
+            c === 'k' ? 'bg-keep' : c === 'x' ? 'hatch' : c === 'a' ? 'bg-coral' : c === 'b' ? 'bg-blue' : c === 'o' ? 'bg-ink/15' : c === ' ' ? '' : 'bg-card'
+          }`}
+        />
       ))}
+      {cuts.map((at) => <span key={at} className="absolute -top-2 -bottom-2 border-l-[2.5px] border-dashed border-ink/70" style={{ left: `${at}%` }} />)}
     </div>
   );
-  const seam = (left: number) => <span className="tape absolute -top-1 -bottom-1 w-3 rotate-3" style={{ left }} />;
 
   return (
-    <div className="flex flex-col gap-3 items-start" aria-hidden>
+    <div className={`rounded-[18px] h-24 sm:h-36 px-5 flex flex-col justify-center gap-3 ${TINT[task]} ${className}`} aria-hidden>
       {task === 'keep' && (
         <>
-          <div className="flex gap-0.5 p-1 bg-film rounded-sm">
-            <i className={`${cell} bg-frame opacity-25`} />
-            <i className={`${cell} bg-frame opacity-25`} />
-            <span className="flex gap-0.5 outline-2 outline-tape outline-offset-1 rounded-[2px]">
-              {[0, 1, 2, 3].map((k) => <i key={k} className={`${cell} bg-frame`} />)}
-            </span>
-            <i className={`${cell} bg-frame opacity-25`} />
-            <i className={`${cell} bg-frame opacity-25`} />
-          </div>
-          <div className="pl-11">{strip(['a', 'a', 'a', 'a'])}</div>
+          {row(['o', 'o', 'k', 'k', 'k', 'o'], undefined, [33, 83.5])}
+          {row(['k', 'k', 'k'], { width: '49%', marginLeft: '34%' })}
         </>
       )}
       {task === 'remove' && (
         <>
-          {strip(['a', 'a', 'a', 'x', 'x', 'a', 'a', 'a'])}
-          <div className="relative">{strip(['a', 'a', 'a', 'a', 'a', 'a'])}{seam(64)}</div>
+          {row(['w', 'w', 'x', 'x', 'w', 'w'], undefined, [33, 67])}
+          {row(['w', 'w', 'w', 'w'], { width: '66%' })}
         </>
       )}
       {task === 'join' && (
         <>
-          <div className="flex gap-3">{strip(['a', 'a', 'a'])}{strip(['b', 'b', 'b'])}</div>
-          <div className="relative">{strip(['a', 'a', 'a', 'b', 'b', 'b'])}{seam(64)}</div>
+          {row(['a', 'a', 'a', ' ', 'b', 'b'])}
+          {row(['a', 'a', 'a', 'b', 'b', ' '])}
         </>
       )}
       {task === 'change' && (
         <>
-          {strip(['a', 'a', 'a', 'a', 'a', 'a'])}
-          <div className="h-7 w-full max-w-40 px-2 bg-film rounded-sm text-frame">
-            <Wave peaks={[0.3, 0.7, 0.45, 0.9, 0.55, 0.25, 0.65, 0.85, 0.35, 0.6, 0.9, 0.3, 0.5, 0.75, 0.28, 0.5]} className="w-full h-full" />
-          </div>
+          {row(['w', 'w', 'w', 'w', 'w', 'w'])}
+          <div className="h-7 text-sun"><Wave peaks={SAMPLE_PEAKS.slice(0, 16)} className="w-full h-full" /></div>
         </>
       )}
     </div>
@@ -86,40 +93,47 @@ export interface Piece {
 }
 
 /**
- * The Done screen's one moment: the pieces of the new file slide together on the mat
- * and a piece of tape is pressed over each seam. Shown once; still with reduced motion.
+ * The Done screen's one moment: the pieces of the new file slide together along
+ * a dashed seam and a tick pops in. Shown once; still with reduced motion.
  */
-export function Splice({ pieces }: { pieces: Piece[] }) {
+export function Joined({ pieces }: { pieces: Piece[] }) {
   const n = pieces.length;
   return (
-    <div className="mat rounded-panel px-4 sm:px-8 py-8" aria-hidden>
-      <div className="flex">
+    <div className="bg-keep-soft rounded-[20px] px-4 sm:px-10 py-10" aria-hidden>
+      <div className="relative flex max-w-md mx-auto">
         {pieces.map((p, i) => (
           <div
             key={i}
-            className={`relative flex-1 min-w-0 ${n > 1 ? (i === 0 ? 'splice-from-left' : 'splice-from-right') : 'splice-rise'}`}
+            className={`relative flex-1 min-w-0 ${n > 1 ? (i === 0 ? 'join-from-left' : 'join-from-right') : 'join-rise'}`}
           >
-            <PieceStrip piece={p} />
-            {i > 0 && <span className="tape splice-tape absolute -left-3 -top-2 -bottom-2 w-6 z-10" />}
+            <PieceStrip piece={p} first={i === 0} last={i === n - 1} />
+            {i > 0 && <span className="absolute left-0 -top-5 -bottom-5 border-l-[3px] border-dashed border-keep" />}
           </div>
         ))}
+        <span
+          className="join-tick absolute top-1/2 size-12 rounded-full bg-keep text-white grid place-items-center border-4 border-keep-soft"
+          style={{ left: n > 1 ? `${100 / n}%` : '100%' }}
+        >
+          <Check className="size-6" strokeWidth={3} />
+        </span>
       </div>
     </div>
   );
 }
 
-function PieceStrip({ piece }: { piece: Piece }) {
+function PieceStrip({ piece, first, last }: { piece: Piece; first: boolean; last: boolean }) {
+  const round = `${first ? 'rounded-l-2xl' : ''} ${last ? 'rounded-r-2xl' : ''}`;
   if (piece.thumbs.length) {
     return (
-      <div className="film py-4 px-0.5">
-        <div className="flex gap-0.5 h-12 sm:h-14">
-          {piece.thumbs.map((t, k) => <img key={k} src={t} alt="" className="flex-1 min-w-0 h-full object-cover rounded-[2px]" />)}
+      <div className={`bg-card p-1.5 ${round}`}>
+        <div className="flex gap-1 h-12 sm:h-14">
+          {piece.thumbs.map((t, k) => <img key={k} src={t} alt="" className="flex-1 min-w-0 h-full object-cover rounded-lg" />)}
         </div>
       </div>
     );
   }
   return (
-    <div className="bg-film rounded-sm px-2 h-20 sm:h-[88px] text-frame">
+    <div className={`bg-card px-3 h-[60px] sm:h-[68px] text-coral ${round}`}>
       {piece.peaks && <Wave peaks={piece.peaks} className="w-full h-full" />}
     </div>
   );

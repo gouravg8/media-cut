@@ -61,14 +61,14 @@ export function PartEditor({ onSave }: { onSave(): void }) {
     <div className="page pt-4 sm:pt-6 pb-32 lg:pb-8">
       <TaskHeader
         title={isKeep ? 'Keep only a part' : 'Remove a part'}
-        tip={isKeep ? 'Drag the yellow box over the part you want to keep' : "Drag the red marks over the part you don't want"}
+        tip={isKeep ? 'Drag the green box over the part you want to keep' : "Drag the red marks over the part you don't want"}
       />
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 mt-4">
         <div className="min-w-0">
           <Preview src={src} media={player.media} time={player.time} playing={player.playing} onToggle={player.toggle} />
 
-          <div className="mat mt-4 rounded-panel px-4 sm:px-6 pt-2 pb-4">
+          <div className="bg-card border border-line mt-4 rounded-panel px-4 sm:px-6 pt-2 pb-4">
             <RangeBar
               duration={duration}
               kind={isKeep ? 'keep' : 'remove'}
@@ -92,10 +92,10 @@ export function PartEditor({ onSave }: { onSave(): void }) {
               <span className="text-muted">({formatLength(current.end - current.start)})</span>
               <span className="w-full sm:w-auto sm:ml-auto grid grid-cols-2 sm:flex gap-1">
                 <Button variant="ghost" size="sm" onClick={() => setEdge('start')} title="Move the start to where the video is now">
-                  <ArrowLeftToLine /> Start at <span className="font-mono">{formatClock(player.time)}</span>
+                  <ArrowLeftToLine /> Start at {formatClock(player.time)}
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => setEdge('end')} title="Move the end to where the video is now">
-                  End at <span className="font-mono">{formatClock(player.time)}</span> <ArrowRightToLine />
+                  End at {formatClock(player.time)} <ArrowRightToLine />
                 </Button>
               </span>
             </div>
@@ -126,15 +126,14 @@ export function PartEditor({ onSave }: { onSave(): void }) {
         >
           <div className="text-meta text-muted">{isKeep ? 'Part being kept' : s.removed.length > 1 ? 'Parts being removed' : 'Part being removed'}</div>
           {isKeep ? (
-            <SummaryRow swatch="bg-tape" mono text={`${formatClock(ranges[0].start)} – ${formatClock(ranges[0].end)}`} extra={formatLength(ranges[0].end - ranges[0].start)} />
+            <SummaryRow swatch="bg-keep" text={`${formatClock(ranges[0].start)} to ${formatClock(ranges[0].end)}`} extra={formatLength(ranges[0].end - ranges[0].start)} />
           ) : (
             s.removed.map((r, i) => (
               <SummaryRow
                 key={i}
                 swatch="bg-remove"
-                mono
                 active={i === s.active && s.removed.length > 1}
-                text={`${formatClock(r.start)} – ${formatClock(r.end)}`}
+                text={`${formatClock(r.start)} to ${formatClock(r.end)}`}
                 extra={formatLength(r.end - r.start)}
                 onClick={() => s.setActive(i)}
                 action={
@@ -145,7 +144,7 @@ export function PartEditor({ onSave }: { onSave(): void }) {
                       e.stopPropagation();
                       s.deleteRemoved(i);
                     }}
-                    className="size-11 -mr-2 grid place-items-center rounded-control text-faint hover:text-remove-ink hover:bg-remove-soft cursor-pointer transition-colors"
+                    className="size-11 -mr-2 grid place-items-center rounded-full text-muted hover:text-remove-ink hover:bg-remove-soft cursor-pointer transition-colors"
                   >
                     <X />
                   </button>
@@ -161,7 +160,7 @@ export function PartEditor({ onSave }: { onSave(): void }) {
 
 function Pill({ keep, children }: { keep: boolean; children: React.ReactNode }) {
   return (
-    <span className={`px-2 py-1 rounded-sm font-mono font-semibold ${keep ? 'bg-tape-soft text-ink' : 'bg-remove-soft text-remove-ink'}`}>
+    <span className={`px-3 py-0.5 rounded-full font-bold ${keep ? 'bg-keep-soft text-keep-ink' : 'bg-remove-soft text-remove-ink'}`}>
       {children}
     </span>
   );

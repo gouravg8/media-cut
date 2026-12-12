@@ -9,7 +9,7 @@ export function TaskHeader({ title, tip }: { title: string; tip?: string }) {
       <IconButton label="Back" onClick={() => goTo('task')}>
         <ArrowLeft />
       </IconButton>
-      <h1 className="text-title font-semibold">{title}</h1>
+      <h1 className="text-title">{title}</h1>
       {tip && <p className="w-full md:w-auto md:ml-auto text-muted">{tip}</p>}
     </div>
   );
