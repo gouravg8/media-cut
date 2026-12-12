@@ -1,17 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { warmUp } from '../engine/ffmpegClient';
+import { useStore, type Step } from '../model/store';
 import { Header } from './Header';
-import { getFFmpeg } from '../engine/ffmpegClient';
+import { ChooseTask } from './steps/ChooseTask';
+import { PickFile } from './steps/PickFile';
+import { PartEditor } from './tasks/PartEditor';
+
+const STEP_INDEX: Record<Step, number> = { pick: 0, task: 1, edit: 2, saving: 2, done: 3 };
 
 export function App() {
-  const [engine, setEngine] = useState('loading…');
-  useEffect(() => {
-    getFFmpeg().then(() => setEngine('ready')).catch((e) => setEngine(`failed: ${e}`));
-  }, []);
+  const step = useStore((s) => s.step);
+  const task = useStore((s) => s.task);
+
+  // Load the media engine in the background right away; it's needed to read the file.
+  useEffect(warmUp, []);
+
   return (
-    <div className="h-full flex flex-col">
-      <Header current={0} />
-      <main className="flex-1 grid place-items-center text-muted">
-        <p data-testid="engine">Media engine: {engine}</p>
+    <div className="min-h-full flex flex-col">
+      <Header current={STEP_INDEX[step]} />
+      <main className="flex-1">
+        {step === 'pick' && <PickFile />}
+        {step === 'task' && <ChooseTask />}
+        {step === 'edit' && (task === 'keep' || task === 'remove') && <PartEditor onSave={() => useStore.getState().goTo('saving')} />}
       </main>
     </div>
   );

@@ -87,8 +87,8 @@ A "🔒 Stays on this computer" badge is visible on every screen.
 | App | React + TypeScript, Vite, Bun |
 | Media engine | ffmpeg.wasm 0.12 (self-hosted core files, in a Web Worker) |
 | Preview | Native `<video>`/`<audio>` |
-| Bar and waveform | Custom bar (canvas thumbnails) + wavesurfer.js for audio |
-| UI | Tailwind CSS, Radix primitives, Lucide icons, Inter |
+| Bar and waveform | Custom bar: video frames grabbed via canvas; audio peaks via Web Audio, drawn as SVG |
+| UI | Tailwind CSS, native accessible elements, Lucide icons, Inter |
 | State | Zustand (with undo history) |
 | Offline / autosave | vite-plugin-pwa, IndexedDB |
 | Tests | Vitest for the core logic, plus integration tests against the system ffmpeg |

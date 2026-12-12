@@ -1,8 +1,10 @@
 /**
  * Thin wrapper around ffmpeg.wasm. Everything runs in a Web Worker inside the browser:
- * input files are mounted read-only (WORKERFS, no copy into memory) and nothing is uploaded.
+ * input files are mounted read-only (WORKERFS — no copy into memory) and nothing is uploaded.
  */
 import { FFmpeg, FFFSType } from '@ffmpeg/ffmpeg';
+import type { Plan } from './buildCommand';
+import { parseProbe, type MediaInfo } from './probe';
 
 let instance: FFmpeg | null = null;
 let loading: Promise<FFmpeg> | null = null;
@@ -25,75 +27,107 @@ export function getFFmpeg(): Promise<FFmpeg> {
   return loading;
 }
 
-/** Start downloading/compiling the engine early so Save feels instant. */
+/** Start downloading/compiling the engine early so later steps feel instant. */
 export function warmUp() {
   getFFmpeg().catch(() => {});
 }
 
-/** Kill the worker (used for Cancel). The next call to getFFmpeg() starts a fresh one. */
+/** Kill the worker (used for Cancel). The next call starts a fresh one. */
 export function terminate() {
   instance?.terminate();
   instance = null;
   loading = null;
+  queue = Promise.resolve();
+}
+
+// ffmpeg.wasm runs one thing at a time; serialise our jobs so mounts never interleave.
+let queue: Promise<unknown> = Promise.resolve();
+function exclusive<T>(fn: (ff: FFmpeg) => Promise<T>): Promise<T> {
+  const next = queue.then(async () => fn(await getFFmpeg()));
+  queue = next.catch(() => {});
+  return next;
+}
+
+let mountSeq = 0;
+async function withMounted<T>(ff: FFmpeg, files: File[], fn: (paths: string[]) => Promise<T>): Promise<T> {
+  const dirs: string[] = [];
+  try {
+    const paths: string[] = [];
+    for (const file of files) {
+      const dir = `/in${mountSeq++}`;
+      await ff.createDir(dir);
+      await ff.mount(FFFSType.WORKERFS, { files: [file] }, dir);
+      dirs.push(dir);
+      paths.push(`${dir}/${file.name}`);
+    }
+    return await fn(paths);
+  } finally {
+    for (const dir of dirs) {
+      await ff.unmount(dir).catch(() => {});
+      await ff.deleteDir(dir).catch(() => {});
+    }
+  }
+}
+
+/** Length, picture/sound and codecs of a file, via ffprobe inside the worker. */
+export function probeFile(file: File): Promise<MediaInfo> {
+  return exclusive((ff) =>
+    withMounted(ff, [file], async ([path]) => {
+      const out = '/probe.json';
+      await ff.ffprobe(['-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', path, '-o', out]);
+      const raw = await ff.readFile(out, 'utf8');
+      await ff.deleteFile(out).catch(() => {});
+      return parseProbe(JSON.parse(raw as string));
+    }),
+  );
 }
 
 export interface RunRequest {
   files: File[];
-  /** Build the ffmpeg argument lists once we know where each file is mounted. */
-  commands: (inputPaths: string[]) => string[][];
-  outputPath: string;
-  /** Expected output duration in seconds (for progress). */
-  expectedDuration: number;
+  /** Build the plan once we know where each file is mounted. */
+  plan: (inputPaths: string[], workDir: string) => Plan;
   onProgress?: (fraction: number) => void;
   onLog?: (line: string) => void;
 }
 
-const TIME_RE = /time=\s*(\d+):(\d+):(\d+(?:\.\d+)?)/;
+const TIME_RE = /time=\s*(-?\d+):(\d+):(\d+(?:\.\d+)?)/;
+const WORK = '/work/';
 
-/** Mounts inputs, runs each command in order, returns the output bytes, cleans up. */
-export async function run(req: RunRequest): Promise<Uint8Array> {
-  const ff = await getFFmpeg();
-  const dirs: string[] = [];
-  const paths: string[] = [];
-  for (const [i, file] of req.files.entries()) {
-    const dir = `/in${i}`;
-    await ff.createDir(dir).catch(() => {});
-    await ff.mount(FFFSType.WORKERFS, { files: [file] }, dir);
-    dirs.push(dir);
-    paths.push(`${dir}/${file.name}`);
-  }
-
-  const commands = req.commands(paths);
-  let step = 0;
-  const onLog = ({ message }: { message: string }) => {
-    req.onLog?.(message);
-    const m = TIME_RE.exec(message);
-    if (m && req.expectedDuration > 0) {
-      const t = +m[1] * 3600 + +m[2] * 60 + +m[3];
-      const within = Math.min(1, t / req.expectedDuration);
-      req.onProgress?.((step + within) / commands.length);
-    }
-  };
-  ff.on('log', onLog);
-
-  try {
-    for (; step < commands.length; step++) {
-      const code = await ff.exec(commands[step]);
-      if (code !== 0) throw new Error(`ffmpeg exited with code ${code}`);
-    }
-    req.onProgress?.(1);
-    const data = await ff.readFile(req.outputPath);
-    if (typeof data === 'string') throw new Error('unexpected text output');
-    return data;
-  } finally {
-    ff.off('log', onLog);
-    for (const dir of dirs) await ff.unmount(dir).catch(() => {});
-    // Remove any files we wrote (intermediate parts + output) to free memory.
-    const list = await ff.listDir('/').catch(() => []);
-    for (const node of list) {
-      if (!node.isDir && (node.name.startsWith('part') || node.name.startsWith('out') || node.name.endsWith('.txt'))) {
-        await ff.deleteFile(`/${node.name}`).catch(() => {});
+/** Runs a save: mounts inputs, writes helper files, runs each command, returns the output bytes. */
+export function run(req: RunRequest): Promise<Uint8Array> {
+  return exclusive((ff) =>
+    withMounted(ff, req.files, async (paths) => {
+      await ff.createDir(WORK).catch(() => {});
+      const plan = req.plan(paths, WORK);
+      const outputPath = plan.commands.at(-1)!.at(-1)!;
+      let step = 0;
+      // Weight progress: in copy mode the parts are quick and the join is quicker still.
+      const onLog = ({ message }: { message: string }) => {
+        req.onLog?.(message);
+        const m = TIME_RE.exec(message);
+        if (m && plan.outputDuration > 0) {
+          const t = Math.max(0, +m[1] * 3600 + +m[2] * 60 + +m[3]);
+          const within = Math.min(1, t / plan.outputDuration);
+          req.onProgress?.(Math.min(0.99, (step + within) / plan.commands.length));
+        }
+      };
+      ff.on('log', onLog);
+      try {
+        for (const file of plan.files) await ff.writeFile(file.path, file.content);
+        for (; step < plan.commands.length; step++) {
+          const code = await ff.exec(plan.commands[step]);
+          if (code !== 0) throw new Error(`ffmpeg exited with code ${code}`);
+        }
+        const data = await ff.readFile(outputPath);
+        if (typeof data === 'string') throw new Error('Unexpected text output');
+        req.onProgress?.(1);
+        return data;
+      } finally {
+        ff.off('log', onLog);
+        for (const node of await ff.listDir(WORK).catch(() => [])) {
+          if (!node.isDir) await ff.deleteFile(WORK + node.name).catch(() => {});
+        }
       }
-    }
-  }
+    }),
+  );
 }
