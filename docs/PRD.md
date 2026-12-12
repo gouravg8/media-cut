@@ -49,12 +49,34 @@ A **non-technical person who just wants the job done**. They know *what* they wa
 Input: anything ffmpeg can read (MP4, MOV, MKV, WebM, MP3, WAV, M4A, OGG, FLAC, AAC…).
 Output: MP4, WebM, MOV, MKV, MP3, WAV, M4A, OGG, FLAC.
 
-### 5.4 Later
+### 5.4 Photos and PDFs (v2)
+The pick screen takes any of the four kinds; the first file decides which tasks are offered. Several photos or PDFs can be picked at once and are worked on together.
+
+| Photo task | What it does |
+|---|---|
+| **Make photos smaller** | Email / print / tiny presets; never makes a file bigger |
+| **Resize photos** | Small, medium, large or a typed width |
+| **Crop or rotate** | Free, square, wide or tall box; turn left or right |
+| **Change photo type** | JPG, PNG or WebP; iPhone HEIC photos open as JPG |
+| **Photos to PDF** | One A4 page per photo, in the chosen order |
+| **Remove hidden info** | Drops location, camera and date (shown struck out before saving) |
+
+| PDF task | What it does |
+|---|---|
+| **Join PDFs** | Put PDFs together in the chosen order |
+| **Remove pages** | Tap pages, or type them ("4, 5, 11") |
+| **Take out pages** | Save only the picked pages as a new PDF |
+| **Reorder or rotate pages** | Drag or use arrows; turn sideways pages |
+| **Pages to pictures** | Every page as JPG or PNG, normal or extra sharp |
+
+Several output files are saved as one zip. Locked (password) PDFs show a plain error. "Make PDF smaller" is shown as coming later.
+
+### 5.5 Later
 - **Audio:** fade in/out, volume and normalize, remove silence
 - **Video:** mute, crop, rotate, resize, speed, GIF, screenshot, compress to a target size
 - **General:** batch convert
 
-### 5.5 Non-goals
+### 5.6 Non-goals
 No cloud, accounts, collaboration, AI features, multi-track editing or effects.
 
 ---
@@ -86,6 +108,8 @@ A "🔒 Stays on this computer" badge is visible on every screen.
 |---|---|
 | App | React + TypeScript, Vite, Bun |
 | Media engine | ffmpeg.wasm 0.12 (self-hosted core files, in a Web Worker) |
+| Photos | Canvas + createImageBitmap; heic2any for HEIC; saving through canvas removes hidden info |
+| PDFs | pdf.js for page pictures, pdf-lib for building PDFs, fflate for zips (all self-hosted, loaded on demand) |
 | Preview | Native `<video>`/`<audio>` |
 | Bar and waveform | Custom bar: video frames grabbed via canvas; audio peaks via Web Audio, drawn as SVG |
 | UI | Tailwind CSS, native accessible elements, Lucide icons, Inter |

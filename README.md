@@ -1,14 +1,17 @@
 # MediaCut
 
-Edit your audio or video in seconds. **Your file never leaves your computer.**
+Edit your videos, songs, photos and PDFs in seconds. **Your files never leave your computer.**
 
-Keep only a part, remove a part, join files or change the file type. Everything runs in the browser
-(ffmpeg compiled to WebAssembly), works offline once loaded, and needs no sign-up.
+- **Audio and video:** keep only a part, remove a part, join files or change the file type (ffmpeg compiled to WebAssembly).
+- **Photos:** make smaller, resize, crop or rotate, change type (HEIC too), turn into a PDF, remove hidden info.
+- **PDFs:** join, remove pages, take out pages, reorder or rotate pages, turn pages into pictures.
+
+Everything runs in the browser, works offline once loaded, and needs no sign-up.
 
 ## Run it
 
 ```bash
-bun install      # also copies the ffmpeg engine into public/ffmpeg
+bun install      # also copies the ffmpeg and pdf.js engines into public/
 bun run dev      # http://localhost:5173
 ```
 
@@ -36,7 +39,7 @@ The [unslop](https://github.com/heydamir/unslop) plugin is declared in `.claude/
 
 - [Product requirements](docs/PRD.md)
 - [Build plan](docs/BUILD_PLAN.md)
-- [UI mockups](docs/mockups/overview.png)
+- UI mockups: [audio and video](docs/mockups/v4/overview.png), [all media](docs/mockups/v4/overview-all-media.png)
 - [Design v4, warm and friendly](docs/DESIGN.md), and the [unslop audit](docs/UNSLOP.md) of the earlier v3 look
 
 ## Limits
