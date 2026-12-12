@@ -26,8 +26,8 @@ tests/                # vitest: edits, buildCommand, integration vs system ffmpe
 
 ## How cutting works
 A file has a list of **kept segments** `{start, end}`. "Keep only a part" means one segment; "Remove a part" means the full length minus the removed ranges. Join turns each file into one segment, in the user's order.
-- **Exact** (audio, video ≤ 10 min, joining files of different types, changing type): a single `filter_complex` using `trim`/`atrim` + `concat`, re-encoded.
-- **Fast** (long video, same output type): `-ss/-to -c copy` per segment, then joined with the concat demuxer.
+- **Exact** (video results ≤ 60 s, WAV/FLAC, joining files of different kinds, "Make file smaller", type changes that need re-encoding): a single `filter_complex` using `trim`/`atrim` + `concat`, re-encoded.
+- **Fast** (MP3/AAC/OGG cuts, long video results, untouched files being re-packaged): `-ss/-to -c copy` per segment, then joined with the concat demuxer.
 
 ## Steps
 1. Git and docs (PRD v2, this plan, mockups)
