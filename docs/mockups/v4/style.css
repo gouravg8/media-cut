@@ -1,0 +1,57 @@
+/* v4 "warm & friendly" mockup styles: MediaCut */
+@font-face { font-family: "Fredoka"; src: url("../../../node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Figtree"; src: url("../../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; }
+:root {
+  --bg: #FFF7F1; --card: #FFFFFF; --raised: #FFEFE4; --line: #F1DFD2; --line-strong: #E3C6B3;
+  --ink: #2B211C; --muted: #7A675C;
+  --coral: #FF6A3D; --coral-deep: #D9532B; --coral-soft: #FFE3D6;
+  --keep: #22995F; --keep-soft: #DDF3E6; --keep-ink: #157347;
+  --remove: #D93666; --remove-soft: #FCE1E9; --remove-ink: #B3224F;
+  --blue-soft: #E2EAFF; --blue: #5B7FE0; --sun-soft: #FFF0C2; --sun: #F2B33D;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1440px; height: 900px; overflow: hidden; }
+body { font-family: "Figtree", sans-serif; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.5; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.display, h1, h2, h3 { font-family: "Fredoka", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+
+/* header */
+.header { height: 76px; padding: 0 140px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 25px "Fredoka"; width: 300px; letter-spacing: -0.01em; }
+.logo { width: 40px; height: 40px; border-radius: 14px; background: var(--coral); color: var(--ink); display: grid; place-items: center; transform: rotate(-6deg); }
+.steps { display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; font-size: 16px; color: var(--muted); }
+.step { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 8px; border-radius: 999px; }
+.step .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--raised); color: var(--muted); }
+.step .n svg.i { width: 16px; height: 16px; stroke-width: 2.5; }
+.step.active { background: var(--ink); color: #fff; font-weight: 600; }
+.step.active .n { background: var(--coral); color: var(--ink); }
+.step.done { color: var(--ink); }
+.step.done .n { background: var(--keep-soft); color: var(--keep-ink); }
+.safe { width: 300px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; color: var(--muted); font-size: 16px; }
+
+.main { flex: 1; padding: 28px 140px 40px; }
+h1 { font-size: 50px; line-height: 1.08; }
+h2 { font-size: 30px; line-height: 1.2; }
+.lede { color: var(--muted); font-size: 21px; margin-top: 12px; max-width: 56ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
+
+/* buttons: soft pills with a pressable edge */
+.btn { height: 54px; padding: 0 26px; border-radius: 999px; font: 600 18px "Figtree"; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+       background: var(--card); color: var(--ink); border: 2px solid var(--line-strong); }
+.btn.primary { background: var(--coral); border-color: var(--coral); box-shadow: 0 4px 0 var(--coral-deep); }
+.btn.big { height: 62px; padding: 0 34px; font-size: 20px; }
+.btn.dim { opacity: .45; }
+.link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* the signature: a "cut here" dashed line with scissors */
+.cutline { border: 3px dashed var(--coral); }
+.snip { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: var(--bg); color: var(--coral); display: grid; place-items: center; }
+.snip svg.i { width: 26px; height: 26px; }
+
+/* fake picture */
+.scene { background: radial-gradient(circle at 72% 30%, #FFE8A3 0 7%, transparent 7.5%), radial-gradient(ellipse 60% 30% at 25% 100%, #2F855A 0 60%, transparent 61%), radial-gradient(ellipse 70% 38% at 80% 105%, #38A169 0 60%, transparent 61%), linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 55%, #FDE68A 100%); }
+.scene.dusk { background: radial-gradient(circle at 30% 35%, #FFD08A 0 6%, transparent 6.5%), radial-gradient(ellipse 60% 30% at 70% 100%, #1E3A5F 0 60%, transparent 61%), linear-gradient(180deg, #F9A8D4 0%, #FDBA74 60%, #FCD34D 100%); }
+.scene.sea { background: radial-gradient(circle at 50% 40%, #FFF7D6 0 6%, transparent 6.5%), linear-gradient(180deg, #93C5FD 0%, #BFDBFE 50%, #0EA5E9 51%, #0369A1 100%); }
+.ribbon { display: flex; gap: 4px; }
+.ribbon > div { flex: 1; border-radius: 10px; }
+.hatch { background: repeating-linear-gradient(135deg, rgba(217,54,102,.85) 0 7px, rgba(217,54,102,.55) 7px 14px); }

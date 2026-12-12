@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  .main { display: grid; place-items: center; }
+  .donecard { width: 660px; padding: 16px 16px 40px; }
+  .joined { background: var(--keep-soft); border-radius: 20px; height: 170px; display: grid; place-items: center; position: relative; }
+  .pieces { display: flex; align-items: center; gap: 0; position: relative; }
+  .pieces .ribbon { width: 220px; height: 70px; padding: 6px; background: #fff; }
+  .pieces .l { border-radius: 16px 0 0 16px; transform: rotate(-2deg); }
+  .pieces .r { border-radius: 0 16px 16px 0; transform: rotate(2deg); }
+  .seam { position: absolute; left: 50%; top: -22px; bottom: -22px; border-left: 3px dashed var(--keep); }
+  .tick { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; border-radius: 50%; background: var(--keep); color: #fff; display: grid; place-items: center; border: 4px solid var(--keep-soft); }
+  .tick svg.i { width: 26px; height: 26px; stroke-width: 3; }
+  .body { padding: 0 24px; }
+  h1 { font-size: 46px; margin-top: 26px; }
+  .where { color: var(--muted); font-size: 19px; margin-top: 6px; }
+  .where b { color: var(--ink); font-weight: 600; }
+  .meta { margin-top: 2px; color: var(--muted); }
+  .row2 { display: flex; gap: 14px; margin-top: 28px; }
+  .links { display: flex; gap: 26px; margin-top: 24px; }
+  .orig { margin-top: 24px; color: var(--muted); display: flex; gap: 8px; align-items: center; font-size: 16px; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step done"><div class="n"><i data-i="check"></i></div>Pick a file</div><div class="step done"><div class="n"><i data-i="check"></i></div>Choose what to do</div><div class="step done"><div class="n"><i data-i="check"></i></div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <div class="card donecard">
+    <div class="joined">
+      <div class="pieces">
+        <div class="ribbon l"><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div><div class="scene dusk"></div></div>
+        <div class="ribbon r"><div class="scene sea"></div><div class="scene sea"></div><div class="scene"></div><div class="scene"></div></div>
+        <div class="seam"></div><div class="tick"><i data-i="check"></i></div>
+      </div>
+    </div>
+    <div class="body">
+      <h1>Saved</h1>
+      <p class="where"><b>holiday-trip-edited.mp4</b> is in your Downloads folder</p>
+      <p class="meta">3 min 42 sec, 46 MB</p>
+      <div class="row2">
+        <div class="btn primary big"><i data-i="folder"></i>Open file</div>
+        <div class="btn big">Edit another file</div>
+      </div>
+      <div class="links"><span class="link">Download again</span><span class="link">Change something</span></div>
+      <p class="orig"><i data-i="lock"></i>Your original file was not changed</p>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script></body></html>

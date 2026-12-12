@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  .drop { position: relative; margin-top: 34px; height: 500px; border-radius: 32px; background: var(--card); display: grid; grid-template-columns: 1fr 520px; align-items: center; padding: 0 64px; }
+  .drop .snip { top: -24px; left: 56px; }
+  .drop h2 { font-size: 36px; }
+  .drop p { color: var(--muted); font-size: 19px; margin-top: 6px; }
+  .drop .btn { margin-top: 28px; }
+  .types { margin-top: 24px; color: var(--muted); font-size: 16px; max-width: 40ch; }
+  .art { position: relative; height: 330px; }
+  .piece { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 12px; }
+  .vid { left: 0; top: 18px; width: 380px; transform: rotate(-4deg); }
+  .vid .ribbon { height: 92px; }
+  .aud { right: 0; bottom: 18px; width: 330px; transform: rotate(3deg); background: var(--raised); border-color: transparent; }
+  .wave { display: flex; align-items: center; gap: 5px; height: 86px; padding: 0 10px; }
+  .wave b { flex: 1; background: var(--coral); border-radius: 4px; }
+  .label { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); padding: 8px 4px 0; }
+  .label svg.i { width: 18px; height: 18px; }
+  .cut { position: absolute; left: 340px; top: -10px; bottom: -10px; border-left: 3px dashed var(--coral); }
+  .cut .snip { left: -24px; top: 50%; transform: translateY(-50%) rotate(90deg); background: var(--card); border: 2px solid var(--coral); width: 46px; height: 46px; }
+  .promise { margin-top: 22px; display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 17px; }
+</style></head><body>
+<div class="header">
+  <div class="brand"><div class="logo"><i data-i="scissors"></i></div>MediaCut</div>
+  <div class="steps"><div class="step active"><div class="n">1</div>Pick a file</div><div class="step"><div class="n">2</div>Choose what to do</div><div class="step"><div class="n">3</div>Adjust and save</div></div>
+  <div class="safe"><i data-i="lock"></i>Your file stays on this computer</div>
+</div>
+<div class="main">
+  <h1>Cut, join or convert your audio and video</h1>
+  <p class="lede">Open a file, choose what to change and save a new copy. Nothing is uploaded, and it works offline.</p>
+  <div class="drop cutline">
+    <div class="snip"><i data-i="scissors"></i></div>
+    <div>
+      <h2>Drop a file here</h2>
+      <p>Or choose one from your computer.</p>
+      <div class="btn primary big"><i data-i="folder"></i>Choose a file</div>
+      <div class="types">Works with MP4, MOV, MP3, WAV, M4A, WebM and most other audio and video files.</div>
+    </div>
+    <div class="art">
+      <div class="piece vid"><div class="ribbon"><div class="scene"></div><div class="scene"></div><div class="scene dusk"></div><div class="scene dusk"></div><div class="scene sea"></div></div><div class="label"><i data-i="film"></i>holiday-trip.mp4</div></div>
+      <div class="piece aud"><div class="wave">
+        <b style="height:30%"></b><b style="height:62%"></b><b style="height:44%"></b><b style="height:86%"></b><b style="height:58%"></b><b style="height:30%"></b><b style="height:70%"></b><b style="height:92%"></b><b style="height:40%"></b><b style="height:60%"></b><b style="height:84%"></b><b style="height:36%"></b><b style="height:52%"></b><b style="height:74%"></b><b style="height:28%"></b><b style="height:48%"></b><b style="height:66%"></b><b style="height:34%"></b>
+      </div><div class="label"><i data-i="music"></i>voice-note.m4a</div></div>
+      <div class="cut"><div class="snip"><i data-i="scissors"></i></div></div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script></body></html>
